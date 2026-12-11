@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associados Forja</title>
+<meta name="claude:search" content="Página de venda do programa de associados de uma assessoria de marketplace. Mostra quanto o associado recebe por contrato, uma calculadora de ganhos, a escada de recompensas com listas de leads, os entregáveis, uma demonstração clicável da área do associado, a mensalidade, perguntas frequentes e um formulário de inscrição. Visual escuro com grade em perspectiva e faixas creme, no estilo de landing page de programa de parceiros ou indicação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Geist:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE direto e próximo, "a gente"; convite para o time, nunca promessa de renda fácil
+   IDEA a forja: o associado leva o ferro (o cliente), a Forja trabalha, a comissão é a fagulha
+   PICTURE a calculadora de ganhos com o resultado grande, e a grade em perspectiva do site oficial
+   COLOUR carvão dominante, creme pontilhado nas faixas de leitura, brasa clara como acento, verde só no botão e no dinheiro
+   TYPE Geist 600 nos títulos, Montserrat no texto, Bebas Neue nos números
+   LAYOUT centrado como o site; faixas alternando carvão e creme; no celular tudo em uma coluna */
+:root{color-scheme:dark;--carvao:#151413;--carvao2:#1F1D1B;--carvao3:#2A2725;--brasa:#C42E25;--brasa2:#E2584C;--fag:#F08A3C;--creme:#F3F0EA;--apoio:#B9B3AA;--cinza:#8C8780;--cinza2:#4A4743;--verde:#3A7A33;--verde2:#3E8237;--fio:rgba(243,240,234,.14);--saida:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--carvao);color:var(--creme);font:16px/1.6 Montserrat,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--brasa);color:#fff}
+:focus-visible{outline:3px solid var(--fag);outline-offset:4px;border-radius:4px}
+h1,h2,h3{font-family:Geist,"Helvetica Neue",Arial,sans-serif;font-weight:600;letter-spacing:-.04em;line-height:1.04;margin:0;text-wrap:balance}
+h2{font-size:clamp(2rem,1.3rem + 2.7vw,3.25rem)}
+h2 em,h1 em{font-style:normal;color:var(--brasa2);display:block}
+h3{font-size:1.25rem;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}
+.in{max-width:1180px;margin-inline:auto;padding:clamp(64px,8vw,112px) max(20px,5vw)}
+.tag{font:600 .75rem Geist,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--brasa2);margin-bottom:18px}
+.lead{margin-top:20px;max-width:44rem;font-size:clamp(1rem,.95rem + .25vw,1.125rem);line-height:1.65;color:var(--apoio);text-wrap:pretty}
+.c{text-align:center}.c .lead{margin-inline:auto}
+.num{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9;white-space:nowrap}
+/* creme */
+.claro{background-color:var(--creme);background-image:radial-gradient(rgba(21,20,19,.11) .9px,transparent 1.3px);background-size:14px 14px;color:var(--carvao)}
+.claro h2 em{color:var(--brasa)}
+.claro .tag{color:var(--brasa)}
+.claro .lead{color:var(--cinza2)}
+.claro :focus-visible{outline-color:var(--carvao)}
+/* botão do site */
+.botao{display:inline-flex;align-items:center;gap:16px;min-height:56px;padding:8px 8px 8px 26px;border-radius:999px;background:var(--verde);color:#fff;font:700 .8125rem Geist,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;box-shadow:0 14px 34px -14px rgba(58,122,51,.85);transition:background-color .18s var(--saida)}
+.botao span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.24);transition:transform .22s var(--saida)}
+.botao:hover{background:var(--verde2)}.botao:hover span{transform:translateX(3px)}
+.botao svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nota{margin-top:14px;font-size:.8125rem;color:var(--cinza)}
+/* palco */
+.palco{position:relative;isolation:isolate;overflow:hidden;min-height:min(100svh,900px);display:flex;flex-direction:column;background:radial-gradient(ellipse 58% 46% at 50% 106%,rgba(196,46,37,.36),transparent 72%),var(--carvao)}
+.palco::before,.palco::after{content:"";position:absolute;z-index:-1;left:-60%;right:-60%;height:210%;background-image:linear-gradient(to right,rgba(244,238,227,var(--l)) 1.5px,transparent 1.5px),linear-gradient(to bottom,rgba(244,238,227,var(--l)) 1.5px,transparent 1.5px);background-size:84px 84px;pointer-events:none}
+.palco::before{--l:.22;bottom:0;background-position:50% 100%;transform-origin:50% 100%;transform:perspective(820px) rotateX(60deg);mask-image:radial-gradient(ellipse 49% 100% at 50% 100%,#000 5%,transparent 100%)}
+.palco::after{--l:.12;top:0;background-position:50% 0;transform-origin:50% 0;transform:perspective(820px) rotateX(-60deg);mask-image:radial-gradient(ellipse 49% 100% at 50% 0,#000 5%,transparent 100%)}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;max-width:1180px;margin-inline:auto;padding:28px max(20px,5vw) 0}
+.topo svg{height:30px;width:auto;display:block}
+.topo a{font:500 .875rem Geist,sans-serif;color:var(--apoio);text-decoration:none;padding:12px 0}
+.topo a:hover{color:var(--creme)}
+.abre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,9vh,104px) max(20px,5vw) clamp(56px,10vh,112px);max-width:1000px;margin-inline:auto}
+.abre h1{font-size:clamp(2.5rem,-.25rem + 5.5vw,4.25rem)}
+.abre .botao{margin-top:36px}
+.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,6vh,64px);border:1px solid var(--fio);background:rgba(21,20,19,.7);backdrop-filter:blur(6px);width:min(720px,100%)}
+.placar div{padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.placar div+div{border-left:1px solid var(--fio)}
+.placar .num{font-size:clamp(2.25rem,4vw,3.25rem);color:#fff}
+.placar .g{color:#7fcf73}
+.placar small{font-size:.8125rem;color:var(--apoio);line-height:1.35}
+/* perfis */
+.perfis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,48px);border-top:1px solid rgba(21,20,19,.16)}
+.perfis div{padding:24px 20px 4px 0}
+.perfis div+div{padding-left:20px;border-left:1px solid rgba(21,20,19,.16)}
+.perfis b{display:block;font:600 1.0625rem/1.25 Geist,sans-serif;letter-spacing:-.01em}
+.perfis p{margin-top:8px;font-size:.9375rem;color:var(--cinza2)}
+.fecho{margin-top:clamp(32px,4vw,48px);font:600 clamp(1.375rem,1.1rem + 1vw,1.875rem)/1.15 Geist,sans-serif;letter-spacing:-.035em;max-width:26ch;text-wrap:balance}
+/* portas */
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(32px,4vw,48px);border:1px solid var(--fio);background:var(--carvao2)}
+.porta{position:relative;isolation:isolate;overflow:hidden;padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column}
+.porta+.porta{border-left:1px solid var(--fio)}
+.porta::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.22;background:radial-gradient(92% 72% at 50% 120%,rgba(196,46,37,.6),transparent 70%)}
+.porta.fogo::before{opacity:.7}
+.quad{display:flex;gap:5px}
+.quad i{width:14px;height:14px;border:1.5px solid rgba(243,240,234,.3)}
+.quad .a{background:var(--brasa2);border-color:var(--brasa2)}
+.quad .f{background:var(--fag);border-color:var(--fag)}
+.porta small{display:block;margin-top:24px;font:600 .75rem Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--apoio)}
+.porta h3{margin-top:8px;font-size:clamp(1.625rem,1.2rem + 1.5vw,2.25rem);letter-spacing:-.04em;line-height:1.06}
+.porta p{margin-top:14px;color:var(--apoio);max-width:40ch}
+.porta .num{font-size:clamp(3.5rem,7vw,5rem);color:#fff;margin-top:auto;padding-top:28px}
+.porta .per{font-size:.875rem;color:var(--apoio);margin-top:6px}
+.tabela{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;border-top:1px solid var(--fio)}
+.tabela div{padding-top:12px}
+.tabela span{display:block;font-size:.75rem;color:var(--apoio)}
+.tabela b{font:400 1.75rem/1 "Bebas Neue",sans-serif;color:#fff}
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-top:clamp(32px,4vw,48px);background:#fffefa;border:1px solid rgba(21,20,19,.16);box-shadow:0 24px 48px -32px rgba(21,20,19,.35)}
+.entra{padding:clamp(20px,3vw,36px)}
+.linha{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid rgba(21,20,19,.12)}
+.linha:first-child{padding-top:0}
+.linha b{display:block;font:600 1rem/1.25 Geist,sans-serif}
+.linha small{display:block;font-size:.8125rem;color:var(--cinza2);margin-top:2px}
+.stp{display:grid;grid-template-columns:44px 52px 44px;border:1px solid rgba(21,20,19,.2);border-radius:999px;overflow:hidden;background:var(--creme)}
+.stp button{min-height:44px;border:0;background:transparent;color:var(--carvao);font:600 1.25rem Montserrat,sans-serif;cursor:pointer}
+.stp button:hover{background:rgba(196,46,37,.1);color:var(--brasa)}
+.stp input{width:100%;border:0;background:transparent;text-align:center;font:400 1.75rem "Bebas Neue",sans-serif;color:var(--carvao);-moz-appearance:textfield}
+.stp input::-webkit-inner-spin-button,.stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.ritmos{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.ritmos button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(21,20,19,.2);background:transparent;color:var(--carvao);font:600 .875rem Montserrat,sans-serif;cursor:pointer}
+.ritmos button[aria-pressed=true]{background:var(--carvao);border-color:var(--carvao);color:var(--creme)}
+.sai{background:var(--carvao);color:var(--creme);padding:clamp(24px,3.4vw,40px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;isolation:isolate}
+.sai::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 60% at 50% 120%,rgba(196,46,37,.55),transparent 70%)}
+.sai small{font-size:.875rem;color:var(--apoio)}
+.sai .num{font-size:clamp(4rem,9vw,6.5rem);color:#7fcf73;margin:6px 0 4px}
+.ano{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:14px 0;border-top:1px solid var(--fio);margin-top:14px}
+.ano b{font:400 2rem/1 "Bebas Neue",sans-serif;color:#fff;white-space:nowrap}
+.nivel{display:flex;gap:12px;align-items:center;margin-top:6px;padding-top:14px;border-top:1px solid var(--fio)}
+.nivel .quad i{width:10px;height:10px}
+.nivel p{font-size:.875rem;color:var(--apoio);line-height:1.4}
+.nivel strong{color:#fff;font-weight:600}
+.aviso{margin-top:16px;font-size:.8125rem;color:var(--cinza)}
+/* passos */
+.passos{list-style:none;padding:0;margin:clamp(32px,4vw,48px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--fio)}
+.passos li{padding:clamp(22px,2.6vw,32px)}
+.passos li+li{border-left:1px solid var(--fio)}
+.passos .num{font-size:3rem;color:var(--brasa2);display:block;margin-bottom:14px}
+.passos p{margin-top:8px;font-size:.9375rem;color:var(--apoio)}
+/* recebe */
+.recebe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,40px);margin-top:clamp(32px,4vw,48px)}
+.recebe div{display:flex;gap:14px;padding:20px 0;border-top:1px solid rgba(21,20,19,.16)}
+.recebe i{width:10px;height:10px;background:var(--brasa);flex:none;margin-top:7px}
+.recebe b{display:block;font:600 1.0625rem/1.25 Geist,sans-serif}
+.recebe p{font-size:.9375rem;color:var(--cinza2);margin-top:4px}
+/* níveis */
+.niveis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,4vw,48px);border:1px solid var(--fio);background:var(--carvao2)}
+.nv{padding:clamp(24px,3vw,36px)}
+.nv+.nv{border-left:1px solid var(--fio)}
+.nv h3{font-size:1.75rem;letter-spacing:-.04em;margin-top:22px}
+.nv .req{font-size:.875rem;color:var(--fag);margin-top:4px}
+.nv ul{margin:18px 0 0;padding:0;list-style:none}
+.nv li{padding:10px 0;border-top:1px solid var(--fio);font-size:.9375rem;color:var(--apoio)}
+/* combinado */
+.dois{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(32px,4vw,48px)}
+.dois h3{font-size:1.375rem;padding-bottom:12px;border-bottom:3px double rgba(21,20,19,.5)}
+.dois ul{list-style:none;margin:0;padding:0}
+.dois li{padding:14px 0 14px 28px;border-bottom:1px solid rgba(21,20,19,.14);position:relative}
+.dois li::before{content:"";position:absolute;left:2px;top:22px;width:10px;height:10px;background:var(--verde)}
+.dois .nao li::before{background:var(--cinza)}
+/* preço */
+.preco{max-width:560px;margin:clamp(32px,4vw,48px) auto 0;background:#fffefa;border:1px solid rgba(21,20,19,.16);box-shadow:0 24px 48px -32px rgba(21,20,19,.35);padding:clamp(24px,3.4vw,40px);text-align:left}
+.pr{display:flex;align-items:baseline;justify-content:center;gap:10px;padding-bottom:18px;border-bottom:3px double rgba(21,20,19,.5)}
+.pr .num{font-size:clamp(4.5rem,10vw,6.5rem);color:var(--brasa)}
+.pr small{font:600 1rem Geist,sans-serif;color:var(--cinza2)}
+.preco ul{list-style:none;margin:8px 0 0;padding:0}
+.preco li{padding:12px 0 12px 26px;border-bottom:1px solid rgba(21,20,19,.12);position:relative}
+.preco li::before{content:"";position:absolute;left:2px;top:20px;width:10px;height:10px;background:var(--verde)}
+.conta{margin-top:18px;font-size:.9375rem;color:var(--cinza2)}
+.preco .botao{margin-top:22px;width:100%;justify-content:space-between}
+/* faq */
+.faq{max-width:820px;margin:clamp(32px,4vw,48px) auto 0;border-top:1px solid var(--fio)}
+details{border-bottom:1px solid var(--fio)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;min-height:44px;font:600 1.0625rem/1.3 Geist,sans-serif;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 1.75rem/1 Montserrat,sans-serif;color:var(--brasa2);transition:transform .25s var(--saida)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--apoio);max-width:62ch}
+/* inscrição */
+.final{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;width:100%;max-width:1180px;margin-inline:auto;padding:clamp(64px,9vw,120px) max(20px,5vw)}
+.final h2{font-size:clamp(2.25rem,1.3rem + 3.2vw,3.75rem)}
+form{display:grid;gap:16px;background:rgba(31,29,27,.92);border:1px solid var(--fio);padding:clamp(20px,3vw,32px)}
+label{display:grid;gap:6px;font-size:.875rem;font-weight:500;color:var(--apoio)}
+input,select{min-height:52px;width:100%;padding:0 16px;font:500 1rem Montserrat,sans-serif;color:var(--creme);background:var(--carvao);border:1px solid var(--cinza2);border-radius:10px}
+input:focus-visible,select:focus-visible{outline:2px solid var(--fag);outline-offset:1px}
+input[aria-invalid=true]{border-color:var(--brasa2)}
+form .botao{justify-content:space-between;width:100%;margin-top:4px}
+.ok{display:none;padding:14px 16px;border:1px solid var(--verde);background:rgba(58,122,51,.16);color:#cfe9c9;font-size:.9375rem}
+.ok.on{display:block}
+footer{border-top:1px solid var(--fio);padding:28px max(20px,5vw);font-size:.8125rem;color:var(--cinza)}
+footer .in2{max-width:1180px;margin-inline:auto;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.perfis{grid-template-columns:repeat(2,minmax(0,1fr))}.perfis div:nth-child(3){padding-left:0;border-left:0}.calc,.final,.dois{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.passos li:nth-child(3){border-left:0}.passos li:nth-child(n+3){border-top:1px solid var(--fio)}.recebe{grid-template-columns:repeat(2,minmax(0,1fr))}.niveis{grid-template-columns:minmax(0,1fr)}.nv+.nv{border-left:0;border-top:1px solid var(--fio)}}
+@media(max-width:600px){.topo a{display:none}.placar{grid-template-columns:minmax(0,1fr)}.placar div+div{border-left:0;border-top:1px solid var(--fio)}.placar div{flex-direction:row;justify-content:space-between;text-align:right}.perfis,.recebe,.passos{grid-template-columns:minmax(0,1fr)}.perfis div,.perfis div+div{padding-left:0;border-left:0;border-top:1px solid rgba(21,20,19,.16)}.passos li+li{border-left:0;border-top:1px solid var(--fio)}.par{grid-template-columns:minmax(0,1fr)}.porta+.porta{border-left:0;border-top:1px solid var(--fio)}.linha{grid-template-columns:minmax(0,1fr)}.stp{width:fit-content}.ano{flex-direction:column;align-items:flex-start;gap:6px}}
+@media(prefers-reduced-motion:no-preference){.sobe{animation:sobe .9s var(--saida) both}.sobe2{animation-delay:.15s}.sobe3{animation-delay:.3s}@keyframes sobe{from{opacity:0;transform:translateY(18px)}}}
+/* recompensas */
+.escada{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,48px);border:1px solid var(--fio);background:var(--carvao2)}
+.deg{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,2.8vw,34px);display:flex;flex-direction:column}
+.deg+.deg{border-left:1px solid var(--fio)}
+.deg::before{content:"";position:absolute;inset:0;z-index:-1;opacity:calc(var(--w,0) * 1);background:radial-gradient(92% 72% at 50% 120%,rgba(196,46,37,.6),transparent 70%)}
+.deg:nth-child(2)::before{opacity:.25}.deg:nth-child(3)::before{opacity:.45}.deg.top::before{opacity:.8}
+.deg small{font:600 .75rem Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fag)}
+.deg h3{margin-top:6px;font-size:1.5rem;letter-spacing:-.03em}
+.deg .num{font-size:clamp(3.5rem,6vw,5rem);margin-top:18px;color:#fff}
+.deg .un{font-size:.8125rem;color:var(--apoio)}
+.br-old{display:block;height:8px;margin:16px 0;background:rgba(243,240,234,.1);position:relative}
+.br::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--brasa2)}
+.deg p{font-size:.9375rem;color:var(--apoio);margin-top:auto}
+.deg strong{color:var(--creme);font-weight:600}
+/* faq no creme */
+.claro .faq,.claro details{border-color:rgba(21,20,19,.16)}
+.claro details p{color:var(--cinza2)}
+.claro summary::after{color:var(--brasa)}
+/* preço no carvão */
+.preco{background:var(--carvao2)!important;border:1px solid var(--fio)!important;box-shadow:0 40px 80px -40px rgba(196,46,37,.5)!important}
+.preco .pr{border-bottom-color:rgba(243,240,234,.3)!important}
+.preco .pr .num{color:#fff}.preco .pr small{color:var(--apoio)}
+.preco li{border-bottom-color:var(--fio)!important}
+.preco .conta{color:var(--apoio)}
+/* área do associado */
+.tela{max-width:1060px;margin:clamp(32px,4vw,48px) auto 0;border:1px solid var(--fio);border-radius:14px;overflow:hidden;background:#100f0e;box-shadow:0 50px 90px -50px rgba(196,46,37,.6)}
+.barra{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--fio);background:var(--carvao2)}
+.barra i{width:10px;height:10px;border-radius:50%;background:#3a3632}
+.barra span{flex:1;text-align:center;font-size:.75rem;color:var(--cinza);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:540px;text-align:left}
+.menu{display:flex;flex-direction:column;gap:4px;padding:16px 10px;border-right:1px solid var(--fio)}
+.menu button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--apoio);font:500 .875rem Geist,sans-serif;text-align:left;cursor:pointer}
+.menu button::before{content:"";width:7px;height:7px;background:var(--cinza2);flex:none}
+.menu button:hover{color:var(--creme)}
+.menu button[aria-selected=true]{background:var(--carvao3);color:var(--creme)}
+.menu button[aria-selected=true]::before{background:var(--brasa2)}
+.vista{padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:16px}
+.ola{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ola b{font:600 1.375rem Geist,sans-serif;letter-spacing:-.03em}
+.pill{font:600 .75rem Geist,sans-serif;padding:5px 12px;border-radius:999px;background:rgba(240,138,60,.14);color:var(--fag);white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--carvao2);border:1px solid var(--fio);border-radius:12px;padding:14px 16px}
+.card small{display:block;font-size:.8125rem;color:var(--apoio)}
+.card .num{display:block;font-size:2.5rem;margin-top:6px;color:#fff}
+.card .g{color:#7fcf73}
+.card.fogo{background:linear-gradient(150deg,#C42E25,#7e1b15);border:0}
+.card.fogo small{color:#f3dcd6}
+.sub{font:600 .9375rem Geist,sans-serif;margin-top:4px}
+.prog{display:grid;gap:12px}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:.875rem;color:var(--apoio)}
+.pg b{color:var(--creme);font-weight:600;white-space:nowrap}
+.pg i{grid-column:1/-1;height:8px;background:rgba(243,240,234,.1);position:relative;display:block}
+.pg i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--brasa2)}
+.dica{font-size:.875rem;color:var(--apoio);padding:12px 14px;border:1px dashed rgba(226,88,76,.5);border-radius:10px}
+.dica strong{color:var(--creme)}
+.lst{display:grid;border-top:1px solid var(--fio)}
+.it{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--fio);font-size:.875rem}
+.it b{display:block;font-weight:600;color:var(--creme)}
+.it small{color:var(--apoio);font-size:.8125rem}
+.k{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font:400 1.125rem/1 "Bebas Neue",sans-serif}
+.kA{background:var(--brasa);color:#fff}.kB{background:var(--fag);color:#2a1407}.kC{background:var(--cinza);color:#151413}
+.ok2{background:var(--verde);color:#fff}.on2{background:var(--carvao3);color:var(--fag)}.no2{background:var(--carvao3);color:var(--cinza)}
+.st{font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--carvao3);color:var(--apoio)}
+.st.v{background:rgba(58,122,51,.22);color:#8fd685}.st.l{background:rgba(240,138,60,.16);color:var(--fag)}
+.val{font:400 1.375rem/1 "Bebas Neue",sans-serif;color:#8fd685;white-space:nowrap}
+.mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.mini div{border:1px solid var(--fio);border-radius:10px;padding:12px;background:var(--carvao2)}
+.mini div.at{border-color:var(--brasa2);box-shadow:inset 0 0 0 1px var(--brasa2)}
+.mini small{display:block;font-size:.75rem;color:var(--apoio)}
+.mini .num{display:block;font-size:2rem;color:#fff;margin-top:4px}
+#area .passos{margin-top:clamp(40px,5vw,64px)}
+@media(max-width:900px){.escada{grid-template-columns:repeat(2,minmax(0,1fr))}.deg:nth-child(3){border-left:0}.deg:nth-child(n+3){border-top:1px solid var(--fio)}}
+@media(max-width:720px){.app{grid-template-columns:minmax(0,1fr)}.menu{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--fio);padding:10px}.menu button{flex:none}.cards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cards .card:first-child{grid-column:1/-1}.mini{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.escada{grid-template-columns:minmax(0,1fr)}.deg+.deg{border-left:0;border-top:1px solid var(--fio)}.placar div{gap:16px}}
+.leia{margin-top:24px;max-width:46rem;font-size:.9375rem;color:var(--apoio);padding:14px 16px;border-left:3px solid var(--brasa2);background:rgba(243,240,234,.04)}
+.leia b{color:var(--creme)}
+.meta{margin-top:auto;padding-top:18px;border-top:1px solid var(--fio)}
+.deg .un{margin-bottom:22px}
+.mt{display:block;font-size:.75rem;font-weight:600;color:var(--fag);margin-bottom:10px}
+.livre{font-size:.9375rem;color:var(--creme)}
+.ou{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.ou span{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:10px 6px;border:1px solid var(--fio);border-radius:10px;background:rgba(21,20,19,.5);font-size:.75rem;line-height:1.25;color:var(--apoio)}
+.ou span b{font:400 1.875rem/1 "Bebas Neue",sans-serif;color:#fff}
+.ou span:last-child b{color:var(--brasa2)}
+.ou em{font-style:normal;font-size:.75rem;color:var(--cinza)}
+.mestre{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:16px;padding:clamp(24px,3.4vw,40px);background:linear-gradient(150deg,#C42E25,#6f1712);position:relative;overflow:hidden}
+.mestre small{font:600 .75rem Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd2b8}
+.mestre h3{margin-top:10px;font-size:clamp(1.625rem,1.2rem + 1.5vw,2.375rem);letter-spacing:-.04em;line-height:1.06}
+.mestre h3 em{font-style:normal;display:block;color:#ffd2b8}
+.mestre p{margin-top:14px;color:#f6ddd6;max-width:44ch}
+.mestre strong{color:#fff}
+.dobra{display:grid;background:rgba(21,20,19,.35);border:1px solid rgba(255,255,255,.18)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:baseline;padding:14px 18px}
+.dl+.dl{border-top:1px solid rgba(255,255,255,.14)}
+.dl span{font-size:.875rem;color:#f6ddd6}
+.dl s{font:400 1.25rem/1 "Bebas Neue",sans-serif;color:rgba(255,255,255,.5);white-space:nowrap}
+.dl b{font:400 2rem/1 "Bebas Neue",sans-serif;color:#fff;white-space:nowrap}
+.dl.tot b{font-size:2.5rem;color:#a6f09a}
+@media(max-width:900px){.mestre{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.dl{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.dl span{grid-column:1/-1}}
+.meta{margin-top:0!important}
+.rc{display:block;margin-top:18px;font-size:.8125rem;color:var(--apoio)}
+.deg .num{margin-top:4px!important}
+.frase{font-size:.9375rem;line-height:1.45;color:var(--apoio);margin-bottom:12px}
+.frase b{color:var(--creme);font-weight:600}
+.deg .livre{font-size:.875rem;color:var(--fag)}
+.soma{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 22px;font-size:.75rem;color:var(--apoio)}
+.soma span{padding:4px 10px;border-radius:999px;background:rgba(243,240,234,.08);color:var(--creme);font-weight:600;white-space:nowrap}
+.soma span.bn{background:rgba(240,138,60,.18);color:var(--fag)}
+.deg .un{margin-bottom:0!important}
+.soma{flex-wrap:nowrap!important;gap:5px!important;font-size:.6875rem!important}.soma span{padding:3px 8px!important}
+.deg .soma{margin-top:10px!important}
+.mestre{display:block!important;padding:0!important;background:var(--carvao2)!important;border:1px solid rgba(226,88,76,.55);margin-top:16px}
+.m-topo{padding:clamp(24px,3.4vw,40px);background:linear-gradient(150deg,#C42E25,#6f1712)}
+.m-topo small{font:600 .75rem Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd2b8}
+.m-topo h3{margin-top:10px;font-size:clamp(1.625rem,1.2rem + 1.5vw,2.375rem);letter-spacing:-.04em;line-height:1.06}
+.m-topo h3 em{font-style:normal;display:block;color:#ffd2b8}
+.m-topo p{margin-top:14px;color:#f6ddd6;max-width:60ch}
+.m-topo strong{color:#fff}
+.m-corpo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.m-bloco{padding:clamp(22px,3vw,36px)}
+.m-bloco+.m-bloco{border-left:1px solid var(--fio)}
+.m-tit{display:block;font:600 1rem/1.3 Geist,sans-serif;color:var(--creme);margin-bottom:16px}
+.m-passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.m-passos li{position:relative;padding:14px 12px;border:1px solid var(--fio);border-radius:10px;background:rgba(21,20,19,.5);display:flex;flex-direction:column;gap:4px}
+.m-passos li+li::before{content:"→";position:absolute;left:-18px;top:50%;transform:translateY(-50%);color:var(--brasa2);font-weight:600}
+.m-mes{font-size:.75rem;font-weight:600;color:var(--fag)}
+.m-passos b{font:600 .9375rem/1.2 Geist,sans-serif;color:var(--creme)}
+.m-passos small{font-size:.75rem;color:var(--apoio);line-height:1.3}
+.m-passos .m-ok{border-color:var(--verde);background:rgba(58,122,51,.16)}
+.m-passos .m-ok .m-mes{color:#8fd685}
+.m-nota{margin-top:14px;font-size:.8125rem;color:var(--apoio)}
+.m-tab{width:100%;border-collapse:collapse;font-size:.875rem}
+.m-tab th,.m-tab td{padding:11px 10px;border-bottom:1px solid var(--fio);text-align:right;white-space:nowrap}
+.m-tab th[scope=row],.m-tab thead th:first-child{text-align:left;white-space:normal;font-weight:500;color:var(--apoio)}
+.m-tab thead th{font-size:.75rem;font-weight:600;color:var(--apoio)}
+.m-tab thead th:last-child{color:var(--fag)}
+.m-tab td{font:400 1.375rem/1 "Bebas Neue",sans-serif;color:var(--apoio)}
+.m-tab td:last-child{font-size:1.75rem;color:#fff}
+.m-tab .m-ex td:last-child{color:#8fd685}
+.m-tab .m-ex th{color:var(--creme)!important}
+.m-selo{display:flex;gap:14px;align-items:center;padding:18px clamp(22px,3vw,36px);border-top:1px solid var(--fio);background:rgba(58,122,51,.12)}
+.m-ic{width:14px;height:14px;background:var(--verde);flex:none;box-shadow:0 0 0 4px rgba(58,122,51,.3)}
+.m-selo p{font-size:.9375rem;color:var(--apoio)}
+.m-selo b{color:var(--creme)}
+@media(max-width:900px){.m-corpo{grid-template-columns:minmax(0,1fr)}.m-bloco+.m-bloco{border-left:0;border-top:1px solid var(--fio)}}
+@media(max-width:600px){.m-passos{grid-template-columns:minmax(0,1fr);gap:20px}.m-passos li+li::before{content:"↓";left:50%;top:-17px;transform:translateX(-50%)}.m-tab th,.m-tab td{padding:10px 6px}.m-tab td:last-child{font-size:1.5rem}}
+.mestre .m-passos small{font:500 .75rem/1.3 Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--apoio)}
+@media(max-width:600px){.m-tab thead th{font-size:.6875rem}.m-tab th[scope=row]{font-size:.8125rem}}
+.m-quando{font-size:.875rem;color:var(--apoio);margin:-4px 0 16px;padding:10px 12px;border-left:3px solid var(--fag);background:rgba(240,138,60,.08)}
+.m-quando b{color:var(--creme);font-weight:600}
+.m-ganhos{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.m-ganhos div{display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(21,20,19,.35);border:1px solid rgba(255,255,255,.2)}
+.m-ganhos .num{font-size:2.5rem;color:#fff}
+.m-ganhos span{font-size:.8125rem;color:#f6ddd6;max-width:14ch;line-height:1.3}
+@media(max-width:600px){.placar div{flex-direction:column!important;align-items:center;text-align:center!important;gap:6px!important}}
+.nw{white-space:nowrap}
+.placar{width:min(820px,100%)!important}.placar .num{font-size:clamp(2rem,3.4vw,2.75rem)!important}
+.m-topo{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(32px,5vw,64px)!important;background:radial-gradient(ellipse 70% 90% at 20% 110%,rgba(240,138,60,.45),transparent 60%),radial-gradient(ellipse 60% 70% at 90% -10%,rgba(226,88,76,.5),transparent 65%),linear-gradient(150deg,#8f1f19,#3a0d0a 70%)!important}
+.m-topo::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(to right,rgba(255,220,200,.07) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,220,200,.07) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000,transparent)}
+.m-topo::after{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;bottom:-2px;height:3px;background:linear-gradient(90deg,transparent,var(--fag),#ffd2b8,var(--fag),transparent);box-shadow:0 0 24px 4px rgba(240,138,60,.6)}
+.m-trilha{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.m-trilha li{font:600 .75rem Geist,sans-serif;color:rgba(255,230,220,.55);padding:5px 10px;border:1px solid rgba(255,230,220,.18);border-radius:999px}
+.m-trilha li+li::before{content:"›";margin-right:8px;margin-left:-2px;color:rgba(255,230,220,.4)}
+.m-trilha li.eu{color:#2a1407;background:linear-gradient(135deg,#ffd2b8,var(--fag));border-color:transparent;box-shadow:0 0 18px rgba(240,138,60,.7)}
+.m-trilha li.eu::before{color:#2a1407}
+.m-selo2{display:inline-flex;align-items:center;gap:10px;font:600 .8125rem Geist,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd2b8}
+.m-selo2 i{width:12px;height:12px;background:var(--fag);box-shadow:0 0 0 4px rgba(240,138,60,.25),0 0 16px rgba(240,138,60,.9)}
+.m-nome{margin-top:14px!important;font-size:clamp(3.25rem,2rem + 4.6vw,6rem)!important;line-height:.92!important;letter-spacing:-.05em!important;color:#fff}
+.m-nome em{display:block;font-style:normal;background:linear-gradient(90deg,#ffd2b8,var(--fag));-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-frase{margin-top:22px!important;font-size:clamp(1rem,.95rem + .3vw,1.1875rem)!important;line-height:1.6;color:#f6ddd6!important;max-width:40ch}
+.m-frase strong{color:#fff}
+.m-dir{display:grid;gap:12px}
+.m-st{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:20px;align-items:center;padding:18px 22px;background:rgba(21,20,19,.42);border:1px solid rgba(255,220,200,.22);backdrop-filter:blur(4px)}
+.m-st .num{font-size:clamp(3.5rem,6vw,5rem);color:#fff;line-height:.85;text-shadow:0 0 30px rgba(240,138,60,.45)}
+.m-st p{margin:0!important;font-size:.875rem;line-height:1.4;color:#f6ddd6}
+.m-st p strong{display:block;font:600 1.0625rem/1.25 Geist,sans-serif;color:#fff;margin-bottom:2px}
+.m-st.m-inf{border-color:rgba(143,214,133,.5);background:rgba(58,122,51,.22)}
+.m-st.m-inf .num{font-size:clamp(2.25rem,3.6vw,3rem);color:#a6f09a;text-shadow:none}
+@media(max-width:900px){.m-topo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.m-st{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px}.m-trilha li{font-size:.6875rem;padding:4px 8px}}
+.prox{margin-top:14px;padding:10px 12px;border:1px dashed rgba(240,138,60,.5);border-radius:10px;font-size:.875rem;line-height:1.4;color:var(--apoio)}
+.prox b{color:var(--creme);font-weight:600}
+.ou.um{grid-template-columns:minmax(0,1fr)}
+.ou.um span{flex-direction:row;justify-content:center;gap:10px;font-size:.875rem}
+.meta .lib{font-size:.8125rem;color:var(--apoio);margin-bottom:12px}
+.meta .sobe{font:600 .875rem/1.35 Geist,sans-serif;color:var(--fag);margin-bottom:12px}
+.ou.um span{flex-direction:column!important;gap:4px!important;font-size:.75rem!important;padding:10px 12px}
+.garante{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center;margin-top:clamp(28px,3.4vw,40px);padding:clamp(24px,3.4vw,40px);position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(226,88,76,.55);background:radial-gradient(ellipse 60% 90% at 0% 100%,rgba(196,46,37,.45),transparent 65%),var(--carvao2);box-shadow:0 40px 80px -50px rgba(196,46,37,.8)}
+.g-num{display:flex;flex-direction:column}
+.g-tag{align-self:flex-start;font:600 .75rem Geist,sans-serif;color:#2a1407;background:linear-gradient(135deg,#ffd2b8,var(--fag));padding:5px 12px;border-radius:999px;box-shadow:0 0 18px rgba(240,138,60,.55)}
+.g-num .num{font-size:clamp(6rem,11vw,9rem);color:#fff;line-height:.85;margin-top:14px;text-shadow:0 0 40px rgba(240,138,60,.45)}
+.g-num strong{font:600 clamp(1.25rem,1rem + .8vw,1.625rem)/1.15 Geist,sans-serif;letter-spacing:-.03em;color:var(--creme);margin-top:6px}
+.g-num small{margin-top:10px;font-size:.875rem;color:#8fd685;line-height:1.4}
+.g-pts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.g-pts li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--fio);font-size:.875rem;color:var(--apoio);line-height:1.4}
+.g-pts li:last-child{border-bottom:0}
+.g-pts li::before{content:"";position:absolute;left:2px;top:17px;width:10px;height:10px;background:var(--brasa2)}
+.g-pts b{display:block;font:600 1rem/1.3 Geist,sans-serif;color:var(--creme);margin-bottom:2px}
+.g-lista{background:#100f0e;border:1px solid var(--fio);border-radius:14px;padding:14px;transform:rotate(1.5deg);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.gl-top{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 10px;border-bottom:1px solid var(--fio);font-size:.75rem;color:var(--apoio)}
+.gl-top b{font:400 1.25rem/1 "Bebas Neue",sans-serif;color:var(--fag)}
+.gl-it{display:flex;gap:10px;align-items:center;padding:9px 4px;border-bottom:1px solid var(--fio)}
+.gl-it p{margin:0;font:600 .875rem/1.25 Geist,sans-serif;color:var(--creme)}
+.gl-it small{display:block;font:500 .6875rem Montserrat,sans-serif;color:#8fd685}
+.gl-it .k{width:26px;height:26px;font-size:1rem;flex:none}
+.gl-fade{opacity:.4}
+.gl-mais{text-align:center;padding:10px 0 4px;font:600 .8125rem Geist,sans-serif;color:var(--fag)}
+.gl-ex{display:block;text-align:center;font-size:.6875rem;color:var(--cinza)}
+@media(max-width:900px){.garante{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g-lista{grid-column:1/-1;max-width:420px;justify-self:center;width:100%;transform:none}}
+@media(max-width:600px){.garante{grid-template-columns:minmax(0,1fr)}}
+.cresce{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.cresce div{display:flex;flex-direction:column;gap:4px;padding:16px 22px;border:1px solid rgba(226,88,76,.5);background:radial-gradient(ellipse 90% 90% at 0% 100%,rgba(196,46,37,.35),transparent 70%),var(--carvao2);min-width:220px}
+.cresce span{font:600 .75rem Geist,sans-serif;color:var(--fag)}
+.cresce .num{font-size:clamp(2.5rem,4vw,3.25rem);color:#fff}
+.cresce div+div .num{color:#7fcf73}
+.cresce small{font-size:.8125rem;color:var(--apoio)}
+@media(max-width:600px){.cresce div{flex:1 1 100%}}
+.ou.um span b{white-space:nowrap}
+.ou.um span{line-height:1.4}
+.nahora{margin-top:16px;padding:clamp(24px,3.4vw,40px);border:1px solid rgba(240,138,60,.5);background:radial-gradient(ellipse 70% 100% at 100% 0%,rgba(240,138,60,.22),transparent 60%),var(--carvao2);position:relative;overflow:hidden}
+.nh-cab{max-width:62ch}
+.nh-selo{display:inline-flex;align-items:center;gap:8px;font:600 .75rem Geist,sans-serif;color:#2a1407;background:linear-gradient(135deg,#ffd2b8,var(--fag));padding:5px 12px;border-radius:999px;box-shadow:0 0 18px rgba(240,138,60,.55)}
+.nh-selo::before{content:"";width:8px;height:8px;background:#2a1407}
+.nh-cab h3{margin-top:14px;font-size:clamp(1.75rem,1.2rem + 1.8vw,2.5rem);letter-spacing:-.04em;line-height:1.06}
+.nh-cab h3 em{font-style:normal;color:var(--fag)}
+.nh-cab p{margin-top:12px;color:var(--apoio)}
+.nh-linha{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.nh-linha::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--brasa2),var(--fag))}
+.nh-linha li{position:relative;padding:30px 14px 0 0;display:flex;flex-direction:column;gap:3px}
+.nh-linha li::before{content:"";position:absolute;left:0;top:2px;width:16px;height:16px;background:var(--fag);box-shadow:0 0 0 4px rgba(240,138,60,.25),0 0 14px rgba(240,138,60,.8)}
+.nh-linha .nh-fim::before{background:var(--verde);box-shadow:0 0 0 4px rgba(58,122,51,.3)}
+.nh-dia{font:600 .75rem Geist,sans-serif;color:var(--fag)}
+.nh-fim .nh-dia{color:#8fd685}
+.nh-linha b{font:600 1rem/1.25 Geist,sans-serif;color:var(--creme)}
+.nh-linha small{font-size:.8125rem;color:var(--apoio);line-height:1.35}
+.nh-ganho{margin-top:8px;align-self:flex-start;font:400 1.5rem/1 "Bebas Neue",sans-serif;font-style:normal;color:#fff;padding:6px 10px;border:1px solid rgba(240,138,60,.45);background:rgba(240,138,60,.12)}
+.nh-fim .nh-ganho{border-color:rgba(143,214,133,.5);background:rgba(58,122,51,.18);color:#a6f09a}
+.nh-tot{margin-top:22px;padding:12px 16px;border-left:3px solid var(--fag);background:rgba(240,138,60,.08);color:var(--apoio)}
+.nh-tot b{color:#fff}
+.nh-regras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.nh-regras div{display:flex;gap:12px;padding:14px 16px;border:1px solid var(--fio);background:rgba(21,20,19,.5)}
+.nh-regras i{width:10px;height:10px;background:var(--brasa2);flex:none;margin-top:6px}
+.nh-regras div:last-child i{background:var(--verde)}
+.nh-regras p{font-size:.875rem;color:var(--apoio);line-height:1.4}
+.nh-regras b{display:block;font:600 1rem/1.3 Geist,sans-serif;color:var(--creme);margin-bottom:2px}
+.nh-ex{margin-top:12px;font-size:.75rem;color:var(--cinza)}
+@media(max-width:900px){.nh-linha{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.nh-linha::before{display:none}.nh-regras{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nh-linha{grid-template-columns:minmax(0,1fr);padding-left:28px}.nh-linha::before{display:block;left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(var(--brasa2),var(--fag))}.nh-linha li{padding:0 0 0 0}.nh-linha li::before{left:-28px;top:2px}}
+.notif{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,rgba(240,138,60,.22),rgba(196,46,37,.18));border:1px solid rgba(240,138,60,.5)}
+.notif i{width:10px;height:10px;margin-top:6px;background:var(--fag);flex:none;box-shadow:0 0 12px rgba(240,138,60,.9)}
+.notif p{font-size:.875rem;color:var(--creme);line-height:1.4}
+.notif small{display:block;font-size:.75rem;color:var(--apoio);margin-top:2px}
+@media(prefers-reduced-motion:no-preference){.notif{animation:sobe .6s var(--saida) both}}
+.m-st.m-mil .num{color:#7fcf73}
+.m-seu th[scope=col]{padding-top:22px!important;font-size:.75rem;font-weight:600;color:var(--apoio);text-align:right}
+.m-seu th[scope=col]:first-child{text-align:left}
+.m-seu th[scope=col]:last-child{color:var(--fag)}
+.m-st.m-mil,.m-st.m-inf{grid-template-columns:minmax(0,1fr);gap:8px}
+.m-st.m-mil .num{font-size:clamp(3rem,5vw,4.25rem)}
+.mbox{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:16px 20px;position:relative;overflow:hidden;border:1px solid rgba(240,138,60,.55);background:radial-gradient(ellipse 80% 120% at 100% 50%,rgba(240,138,60,.3),transparent 65%),rgba(21,20,19,.55);box-shadow:0 0 30px -10px rgba(240,138,60,.6)}
+.mbox>div{display:flex;flex-direction:column;gap:2px}
+.mb-tag{align-self:flex-start;font:600 .6875rem Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2a1407;background:linear-gradient(135deg,#ffd2b8,var(--fag));padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.porta .mbox .num{font-size:clamp(2.75rem,5vw,3.75rem);margin:0;padding:0;color:#fff;text-shadow:0 0 24px rgba(240,138,60,.5)}
+.mbox.ouro .num{color:#a6f09a!important;text-shadow:0 0 24px rgba(127,207,115,.45)!important}
+.mbox small{font-size:.8125rem;color:#f6ddd6}
+.mb-x{font:400 clamp(2.5rem,5vw,3.5rem)/1 "Bebas Neue",sans-serif;color:var(--fag);opacity:.9;flex:none}
+.porta .mbox small{margin:4px 0 0!important;font:500 .8125rem/1.35 Montserrat,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#f6ddd6!important}
+.vmestre{margin-top:18px;padding:16px 18px;border:1px solid rgba(240,138,60,.6);background:radial-gradient(ellipse 80% 120% at 100% 0%,rgba(240,138,60,.3),transparent 65%),rgba(196,46,37,.18);box-shadow:0 0 30px -12px rgba(240,138,60,.7)}
+.vm-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.vm-tag{font:600 .6875rem Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2a1407;background:linear-gradient(135deg,#ffd2b8,var(--fag));padding:4px 10px;border-radius:999px}
+.vm-mais{font:400 1.25rem/1 "Bebas Neue",sans-serif;color:#a6f09a}
+.vmestre .num{display:block;margin-top:8px;font-size:clamp(2.75rem,5vw,3.75rem);line-height:1;color:#fff;text-shadow:0 0 24px rgba(240,138,60,.5)}
+.vmestre>small{display:block;margin-top:4px;color:#f6ddd6}
+.vm-ano{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(240,138,60,.3)}
+.vm-ano small{color:var(--apoio)}
+.vm-ano b{font:400 1.75rem/1 "Bebas Neue",sans-serif;color:#fff}
+.linha small em{font-style:normal;font-weight:600;color:var(--brasa)}
+.ritmos .r-mestre{border-color:var(--fag);color:#9a4a12}
+.ritmos .r-mestre[aria-pressed=true]{background:linear-gradient(135deg,var(--brasa),var(--fag));border-color:transparent;color:#fff}
+@media(max-width:600px){.vm-ano{flex-direction:column}}
+.nh-ganho{font-size:1.25rem!important;line-height:1.1!important;max-width:100%}
+.nh-linha .nh-conta{margin-top:4px;font-size:.75rem;color:#8fd685}
+.app{grid-template-columns:210px minmax(0,1fr)!important;min-height:600px}
+.menu{background:linear-gradient(180deg,#171513,#100f0e)}
+.m-logo{display:flex;align-items:baseline;gap:4px;padding:6px 12px 18px;font:600 1.25rem Geist,sans-serif;letter-spacing:-.04em;color:var(--creme)}
+.m-logo i{width:6px;height:6px;background:var(--brasa2);box-shadow:0 0 10px var(--fag)}
+.m-logo small{margin-left:6px;font:500 .6875rem Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza)}
+.menu button span{flex:1}
+.menu button em{font:600 .6875rem Geist,sans-serif;font-style:normal;padding:2px 7px;border-radius:999px;background:rgba(240,138,60,.16);color:var(--fag)}
+.menu button[aria-selected=true]{background:linear-gradient(90deg,rgba(196,46,37,.28),rgba(196,46,37,.06))!important;box-shadow:inset 2px 0 0 var(--brasa2)}
+.m-user{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px;border-top:1px solid var(--fio)}
+.m-user b{display:block;font:600 .8125rem Geist,sans-serif;color:var(--creme)}
+.m-user small{font-size:.6875rem;color:var(--fag)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font:600 1rem Geist,sans-serif;color:#fff;background:linear-gradient(135deg,var(--brasa),var(--fag));box-shadow:0 0 0 2px #100f0e,0 0 0 3px rgba(240,138,60,.6)}
+.ola2{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ola2 .av{width:44px;height:44px;font-size:1.125rem}
+.ola2>div{flex:1;min-width:0}
+.ola2 b{display:block;font:600 1.375rem/1.1 Geist,sans-serif;letter-spacing:-.03em;color:var(--creme)}
+.ola2 small{font-size:.8125rem;color:var(--apoio)}
+.nv{display:inline-flex;align-items:center;gap:8px;font:600 .8125rem Geist,sans-serif;padding:7px 14px;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--brasa),#e0662f);box-shadow:0 0 22px -4px rgba(240,138,60,.8)}
+.nv i{width:7px;height:7px;background:#ffd2b8}
+.jorn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.jorn::before{content:"";position:absolute;top:13px;left:10%;right:10%;height:2px;background:linear-gradient(90deg,var(--brasa2) 0 50%,rgba(243,240,234,.12) 50%)}
+.jorn div{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.jorn span{width:28px;height:28px;display:grid;place-items:center;font:600 .75rem Geist,sans-serif;background:#1d1b19;border:1px solid var(--fio);color:var(--cinza);margin-bottom:4px}
+.jorn .jok span{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.jorn .jat span{background:var(--fag);border-color:var(--fag);color:#2a1407;box-shadow:0 0 0 4px rgba(240,138,60,.25),0 0 16px rgba(240,138,60,.8)}
+.jorn b{font:600 .8125rem Geist,sans-serif;color:var(--apoio)}
+.jorn .jok b,.jorn .jat b{color:var(--creme)}
+.jorn small{font-size:.6875rem;color:var(--cinza)}
+.jorn .jat small{color:var(--fag)}
+.cards4{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:10px}
+.cards4 .card{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.cards4 .card .num{font-size:2.25rem}
+.cards4 .card em{font-style:normal;font-size:.75rem;color:var(--apoio);margin-top:2px}
+.cards4 .card.fogo em.up{color:#ffe1d6;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:5px;height:34px;margin-top:10px}
+.bars i{flex:1;height:var(--h);background:rgba(255,255,255,.35)}
+.bars i:last-child{background:#fff}
+.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.bloco{border:1px solid var(--fio);border-radius:12px;padding:16px;background:var(--carvao2)}
+.bloco .sub{margin:0 0 12px}
+.rumo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.anel{width:104px;height:104px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--carvao2) 78%,transparent 79%),conic-gradient(var(--fag) calc(var(--p)*1%),rgba(243,240,234,.1) 0)}
+.anel .num{font-size:1.75rem;line-height:1;color:#fff}
+.anel small{font-size:.6875rem;color:var(--apoio)}
+.falta{margin-top:12px;font-size:.8125rem;color:var(--apoio);line-height:1.45}
+.falta strong{color:var(--creme)}
+.tarefas{display:grid;gap:8px}
+.tf{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(21,20,19,.6);border:1px solid var(--fio)}
+.tf i{width:8px;height:8px;margin-top:6px;flex:none;background:var(--cinza)}
+.tf.q i{background:var(--brasa2);box-shadow:0 0 8px var(--brasa2)}.tf.m i{background:var(--fag)}.tf.f i{background:var(--verde)}
+.tf b{display:block;font:600 .8125rem/1.3 Geist,sans-serif;color:var(--creme)}
+.tf small{font-size:.75rem;color:var(--apoio)}
+.rota{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid rgba(240,138,60,.45);background:radial-gradient(ellipse 60% 140% at 100% 50%,rgba(240,138,60,.22),transparent 70%),rgba(196,46,37,.1)}
+.rota p{margin-top:8px;font-size:.8125rem;color:var(--apoio);line-height:1.45}
+.rota p b{color:#fff}
+.rota .pg i::after{background:linear-gradient(90deg,var(--brasa2),var(--fag))}
+@media(max-width:900px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.app{grid-template-columns:minmax(0,1fr)!important}.m-logo,.m-user{display:none}.menu button[aria-selected=true]{box-shadow:none}.rota{grid-template-columns:minmax(0,1fr)}.jorn small{display:none}}
+@media(max-width:480px){.cards4{grid-template-columns:minmax(0,1fr)}.rumo{grid-template-columns:minmax(0,1fr);justify-items:center}.rumo>div:last-child{width:100%}.nv{order:3}}
+.aula-dest{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:12px;border:1px solid rgba(240,138,60,.45);background:radial-gradient(ellipse 60% 140% at 100% 50%,rgba(240,138,60,.2),transparent 70%),var(--carvao2)}
+.aula-dest b{display:block;margin-top:8px;font:600 1.0625rem Geist,sans-serif;color:var(--creme)}
+.aula-dest small{display:block;font-size:.75rem;color:var(--apoio);margin-bottom:8px}
+.play{aspect-ratio:16/9;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#3a1512,#7e1b15 55%,#c44a25)}
+.play span{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 0 24px rgba(240,138,60,.8)}
+.play span::after{content:"";border-left:13px solid var(--brasa);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.aulas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.aul{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid var(--fio);background:var(--carvao2)}
+.aul .th{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font:600 .875rem Geist,sans-serif;background:var(--carvao3);color:var(--cinza)}
+.aul.feita .th{background:var(--verde);color:#fff}.aul.and .th{background:var(--fag);color:#2a1407}
+.aul.and{border-color:rgba(240,138,60,.5)}
+.aul b{display:block;font:600 .8125rem/1.3 Geist,sans-serif;color:var(--creme)}
+.aul small{font-size:.6875rem;color:var(--apoio)}
+.aul em{font-style:normal;font:600 .6875rem Geist,sans-serif;padding:4px 9px;border-radius:999px;background:var(--carvao3);color:var(--apoio)}
+.aul.and em{background:var(--brasa);color:#fff}
+.mats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mat{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:10px;border:1px solid var(--fio);background:var(--carvao2)}
+.mi{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:.9375rem;color:var(--fag);background:rgba(240,138,60,.14);flex:none}
+.mat b{display:block;font:600 .8125rem/1.3 Geist,sans-serif;color:var(--creme)}
+.mat small{font-size:.6875rem;color:var(--apoio)}
+.cert{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;border:1px dashed rgba(240,138,60,.5)}
+.cert p{font-size:.8125rem;color:var(--apoio)}.cert b{display:block;color:var(--creme);font:600 .875rem Geist,sans-serif}
+.funil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.funil div{padding:10px 12px;border-radius:10px;background:rgba(196,46,37,calc(.08 + var(--i)*.07));border:1px solid rgba(226,88,76,calc(.2 + var(--i)*.1))}
+.funil div:last-child{background:rgba(58,122,51,.25);border-color:rgba(143,214,133,.5)}
+.funil .num{display:block;font-size:1.75rem;line-height:1;color:#fff}
+.funil small{font-size:.6875rem;color:var(--apoio)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{font:600 .75rem Geist,sans-serif;padding:6px 12px;border-radius:999px;border:1px solid var(--fio);color:var(--apoio)}
+.chips .on{background:var(--creme);color:var(--carvao);border-color:var(--creme)}
+.emps{display:grid;gap:6px}
+.emp{display:grid;grid-template-columns:30px minmax(0,1fr) auto 64px;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--fio);background:var(--carvao2)}
+.emp.sel{border-color:var(--brasa2);box-shadow:0 0 0 1px var(--brasa2)}
+.emp b{display:block;font:600 .8125rem Geist,sans-serif;color:var(--creme)}
+.emp small{font-size:.6875rem;color:var(--apoio)}
+.emp .val{font-size:1.125rem;text-align:right}
+.st.q{background:rgba(196,46,37,.25);color:#ffb3a8}.st.n{background:rgba(243,240,234,.1);color:var(--creme)}
+.script{padding:14px;border-radius:12px;border:1px solid rgba(240,138,60,.45);background:rgba(240,138,60,.07)}
+.sc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sc-top em{font-style:normal;font:600 .75rem Geist,sans-serif;padding:5px 12px;border-radius:999px;background:var(--verde);color:#fff}
+.script p{margin-top:10px;font-size:.8125rem;line-height:1.5;color:var(--creme)}
+.cards4.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.graf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;height:150px;align-items:end}
+.graf div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.graf i{width:100%;max-width:70px;height:calc(var(--h) * .7);background:rgba(226,88,76,.35);border-radius:6px 6px 0 0}
+.graf i.at{background:linear-gradient(180deg,var(--fag),var(--brasa));box-shadow:0 0 20px -4px rgba(240,138,60,.8)}
+.graf em{font-style:normal;font:400 1rem "Bebas Neue",sans-serif;color:var(--creme)}
+.graf small{font-size:.75rem;color:var(--apoio)}
+.tab-c{border:1px solid var(--fio);border-radius:12px;overflow:hidden}
+.tc-h,.tc-r{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 80px;gap:10px;align-items:center;padding:9px 14px;font-size:.8125rem}
+.tc-h{background:var(--carvao2);font:600 .6875rem Geist,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza)}
+.tc-r{border-top:1px solid var(--fio);color:var(--apoio)}
+.tc-r span:first-child{display:flex;gap:8px;align-items:center;color:var(--creme);font-weight:600;min-width:0}
+.tc-r .k{width:24px;height:24px;font-size:.875rem;font-style:normal;flex:none}
+.tc-r .val{text-align:right;font-size:1.125rem}
+.tc-r em{font-style:normal}
+.degs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.dg{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:12px;border:1px solid var(--fio);background:var(--carvao2);opacity:.55}
+.dg.ok,.dg.at,.dg.px{opacity:1}
+.dg.ok{border-color:rgba(196,46,37,.6)}
+.dg.at{border-color:var(--fag);background:radial-gradient(ellipse 100% 80% at 50% 0%,rgba(240,138,60,.3),transparent 70%),var(--carvao2);box-shadow:0 0 26px -8px rgba(240,138,60,.9)}
+.dg.px{border-style:dashed;border-color:rgba(240,138,60,.5)}
+.dg small{font-size:.6875rem;color:var(--cinza)}
+.dg b{font:600 .9375rem Geist,sans-serif;color:var(--creme)}
+.dg .num{font-size:2rem;line-height:1;color:#fff;margin-top:4px}
+.dg em{margin-top:6px;font-style:normal;font:600 .6875rem Geist,sans-serif;color:var(--apoio)}
+.dg.ok em{color:#8fd685}.dg.at em{color:var(--fag)}
+.conq{display:grid;gap:10px}
+.conq div{display:flex;gap:12px;align-items:flex-start}
+.conq span{font:400 1rem/1 "Bebas Neue",sans-serif;color:var(--fag);padding:6px 8px;border:1px solid rgba(240,138,60,.4);border-radius:6px}
+.conq p{font-size:.75rem;color:var(--apoio)}.conq b{display:block;font:600 .8125rem Geist,sans-serif;color:var(--creme)}
+@media(max-width:900px){.mats{grid-template-columns:repeat(2,minmax(0,1fr))}.degs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.aulas,.cards4.c3{grid-template-columns:minmax(0,1fr)}.aula-dest{grid-template-columns:minmax(0,1fr)}.funil{grid-template-columns:repeat(3,minmax(0,1fr))}.degs{grid-template-columns:repeat(2,minmax(0,1fr))}.emp{grid-template-columns:30px minmax(0,1fr) auto}.emp .st{display:none}.tc-h{display:none}.tc-r{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.tc-r span:nth-child(2){grid-row:2}.tc-r span:nth-child(3){grid-row:2;justify-self:end}.tc-r .val{grid-row:1;grid-column:2}.graf{height:120px}}
+.faixa-ind{display:inline-flex;align-items:stretch;gap:0;margin-top:22px;border:1px solid rgba(240,138,60,.45);background:rgba(21,20,19,.6);max-width:100%}
+.faixa-ind span{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:10px 18px;font-size:.8125rem;color:var(--apoio);text-align:left}
+.faixa-ind b{font:400 1.5rem/1 "Bebas Neue",sans-serif;color:#7fcf73}
+.faixa-ind > i{display:grid;place-items:center;padding:0 4px;font-style:normal;font-size:1.5rem;color:var(--fag)}
+.faixa-ind .fm{display:flex;flex-direction:column;gap:10px;padding:14px 20px;text-align:left;background:radial-gradient(ellipse 110% 130% at 100% 50%,rgba(240,138,60,.38),rgba(196,46,37,.12) 60%,transparent 85%);border-left:1px solid rgba(240,138,60,.45);position:relative}
+.fm-top{display:flex;align-items:center;gap:12px}
+.fm-x{font:400 2.75rem/1 "Bebas Neue",sans-serif;color:#fff;background:linear-gradient(135deg,#F08A3C,#C42E25);padding:6px 10px 2px;box-shadow:0 0 24px rgba(240,138,60,.55)}
+.fm-top em{display:block;font-style:normal;font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--fag)}
+.faixa-ind .fm-top b{font:400 1.5rem/1.05 "Bebas Neue",sans-serif;color:#fff;text-shadow:0 0 18px rgba(240,138,60,.6)}
+.fm-l{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fm-l li{display:grid;grid-template-columns:1fr auto auto auto;align-items:baseline;gap:8px;font-size:.8125rem;color:var(--apoio)}
+.fm-l small{font-size:.8125rem}
+.fm-l s{font:400 1.125rem/1 "Bebas Neue",sans-serif;color:#8C8780;text-decoration-color:#E2584C;text-decoration-thickness:2px}
+.fm-l i{font-style:normal;color:var(--fag)}
+.faixa-ind .fm-l b{font:400 1.75rem/1 "Bebas Neue",sans-serif;color:#7fcf73;text-shadow:0 0 14px rgba(127,207,115,.35)}
+.fm-p{margin:0;font-size:.75rem;font-weight:600;color:#F3F0EA;opacity:.85}
+@media(max-width:600px){.faixa-ind{flex-direction:column;width:100%}.faixa-ind span{text-align:center;align-items:center}.faixa-ind > i{transform:rotate(90deg);padding:0}.faixa-ind .fm{border-left:0;border-top:1px solid rgba(240,138,60,.45)}.fm-top{justify-content:center}.fm-l li{text-align:left}.fm-p{text-align:center}}
+.igual{margin-top:10px;font-size:.8125rem;color:var(--apoio)}
+.faixa-ind span+span{border-left:1px solid rgba(240,138,60,.25)}
+.cnv{display:grid;gap:12px;margin-top:6px;padding-top:16px;border-top:1px solid var(--fio)}
+.cnv-lab{font:600 .6875rem Geist,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--fag)}
+.cnv-atual{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid rgba(240,138,60,.55);background:radial-gradient(ellipse 80% 120% at 100% 50%,rgba(240,138,60,.25),transparent 70%),rgba(196,46,37,.12)}
+.cnv-atual b{display:block;font:600 1.25rem/1.15 Geist,sans-serif;letter-spacing:-.02em;color:#fff}
+.cnv-atual small{font-size:.75rem;color:var(--apoio)}
+.cnv-atual .num{font-size:2.75rem;line-height:.9;color:#fff;text-align:right;text-shadow:0 0 20px rgba(240,138,60,.6)}
+.cnv-atual .num small{display:block;font:500 .6875rem Montserrat,sans-serif;color:var(--apoio);text-shadow:none}
+.cnv-trilha{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.cnv-trilha::before{content:"";position:absolute;top:11px;left:10%;right:10%;height:2px;background:rgba(243,240,234,.12)}
+.cnv-trilha div{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}
+.cnv-trilha i{width:24px;height:24px;display:grid;place-items:center;font:600 .6875rem Geist,sans-serif;font-style:normal;background:#1d1b19;border:1px solid var(--fio);color:var(--cinza);margin-bottom:3px}
+.cnv-trilha .tok i{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.cnv-trilha .tat i{background:var(--fag);border-color:var(--fag);color:#2a1407;box-shadow:0 0 0 3px rgba(240,138,60,.25),0 0 14px rgba(240,138,60,.8)}
+.cnv-trilha .rota i{border-color:var(--fag);color:var(--fag);border-style:dashed}
+.cnv-trilha b{font:600 .6875rem Geist,sans-serif;color:var(--apoio)}
+.cnv-trilha .tok b,.cnv-trilha .tat b{color:var(--creme)}
+.cnv-trilha small{font:400 .875rem/1 "Bebas Neue",sans-serif;color:var(--cinza)}
+.cnv-prox{padding:12px 14px;border:1px dashed rgba(243,240,234,.2)}
+.cnv-prox p{margin-top:4px;font-size:.8125rem;color:var(--apoio)}.cnv-prox p b{color:#fff}
+.cnv-ou{display:flex;align-items:center;gap:10px;margin-top:8px}
+.cnv-ou span{flex:1;display:flex;align-items:baseline;gap:6px;padding:8px 10px;background:rgba(243,240,234,.05);font-size:.75rem;color:var(--apoio)}
+.cnv-ou .num{font-size:1.5rem;color:#7fcf73}
+.cnv-ou em{font-style:normal;font-size:.75rem;color:var(--cinza)}
+.cnv-mestre{padding:12px 14px;border:1px solid rgba(240,138,60,.35);background:rgba(240,138,60,.06)}
+.cnv-mestre.on{border-color:#7fcf73;background:rgba(58,122,51,.14)}
+.cnv-mt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cnv-mt b{font:400 1.25rem/1 "Bebas Neue",sans-serif;color:#fff}
+.cnv-mestre .pg i::after{background:linear-gradient(90deg,var(--brasa2),var(--fag))}
+.cnv-mestre.on .pg i::after{background:#7fcf73}
+.cnv-mestre p{margin-top:8px;font-size:.8125rem;line-height:1.45;color:var(--apoio)}
+.cnv-mestre strong{color:#fff}
+@media(max-width:340px){.cnv-ou{flex-direction:column;align-items:stretch}.cnv-ou em{text-align:center}}
+@media(max-width:420px){.cnv-trilha b{font-size:.5625rem}}
+.prova{max-width:820px;margin:28px auto 0;padding:clamp(20px,3vw,30px);border:1px solid rgba(240,138,60,.5);background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(240,138,60,.22),transparent 70%),rgba(21,20,19,.75);box-shadow:0 30px 70px -40px rgba(196,46,37,.9);text-align:center}
+.pv-tit{font:600 .75rem Geist,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fag)}
+.pv-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.pv-nums div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 16px}
+.pv-nums div+div{border-left:1px solid rgba(240,138,60,.3)}
+.pv-nums .num{font-size:clamp(3rem,6vw,4.5rem);line-height:1;color:#fff;text-shadow:0 0 30px rgba(240,138,60,.55);font-variant-numeric:tabular-nums}
+.pv-nums div:first-child .num{color:#7fcf73;text-shadow:0 0 30px rgba(127,207,115,.35)}
+.pv-nums span{font:600 1rem Geist,sans-serif;color:var(--creme)}
+.pv-nums small{font-size:.75rem;color:var(--apoio)}
+.pv-fonte{margin-top:14px;font-size:.6875rem;color:var(--cinza)}
+@media(max-width:600px){.pv-nums{grid-template-columns:minmax(0,1fr);gap:18px}.pv-nums div+div{border-left:0;border-top:1px solid rgba(240,138,60,.3);padding-top:18px}}
+.prova{max-width:960px}
+.pv-nums .num{font-size:clamp(2.25rem,3.6vw,3.25rem)!important;white-space:nowrap}
+.pv-nums div{padding:6px 20px!important}
+.prova.um{max-width:520px}
+.prova.um .pv-nums{grid-template-columns:minmax(0,1fr)}
+.prova.um .num{font-size:clamp(3rem,6vw,4.5rem)!important}
+
+/* Caminho até o Mestre */
+.rumo{background:radial-gradient(ellipse 70% 60% at 85% 100%,rgba(196,46,37,.28),transparent 70%),var(--carvao);border-top:1px solid var(--fio);overflow:hidden}
+.rm-esc{list-style:none;margin:clamp(36px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:12px;align-items:end}
+.rm-d{position:relative;display:flex;flex-direction:column;padding:18px 16px 20px;background:var(--carvao2);border:1px solid var(--fio);border-top:3px solid var(--cinza2)}
+.rm-d:nth-child(1){min-height:400px}.rm-d:nth-child(2){min-height:430px;border-top-color:#8a3a26}.rm-d:nth-child(3){min-height:460px;border-top-color:#b8442b}.rm-d:nth-child(4){min-height:490px;border-top-color:var(--brasa2)}
+.rm-d+.rm-d::before{content:"›";position:absolute;left:-12px;top:50%;width:12px;text-align:center;color:var(--fag);font-size:1.25rem;transform:translateY(-50%)}
+.rm-n{font:600 .6875rem Geist,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza)}
+.rm-d h3{margin-top:6px;font-size:1.375rem;letter-spacing:-.03em}
+.rm-lista{margin-top:auto;padding-top:18px}
+.rm-lista .num{display:block;font-size:3.25rem;color:var(--creme)}
+.rm-lista small{display:block;font-size:.75rem;line-height:1.35;color:var(--apoio)}
+.rm-com{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(243,240,234,.16)}
+.rm-com span{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:7px;font-size:.6875rem;line-height:1.3;color:var(--cinza)}
+.rm-com b{font:400 1.25rem/1 "Bebas Neue",sans-serif;color:#7fcf73}
+.rm-como{margin-top:14px;padding:10px 12px;background:rgba(240,138,60,.08);border-left:2px solid var(--fag);font-size:.75rem;line-height:1.4;color:var(--apoio)}
+.rm-como b{display:block;font:600 .625rem Geist,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--fag);margin-bottom:3px}
+.rm-como strong{color:var(--creme)}
+.rm-d.rm-top{min-height:540px;padding:20px 18px 22px;border:1px solid rgba(240,138,60,.7);border-top:3px solid var(--fag);background:linear-gradient(165deg,#C42E25 0%,#7a1a13 55%,#2a1210 100%);box-shadow:0 0 0 1px rgba(240,138,60,.25),0 20px 60px -10px rgba(196,46,37,.6)}
+.rm-top .rm-n{color:#ffd2b8}
+.rm-top h3{font-size:1.625rem;color:#fff}
+.rm-top h3 em{font-style:normal;display:block;font-size:.9375rem;color:#ffd2b8;letter-spacing:0}
+.rm-x{position:absolute;top:-22px;right:14px;font:400 2.25rem/1 "Bebas Neue",sans-serif;color:#151413;background:linear-gradient(135deg,#ffd27a,#F08A3C);padding:6px 10px 2px;box-shadow:0 0 28px rgba(240,138,60,.8)}
+.rm-top .rm-lista .num{color:#fff;font-size:3.75rem}
+.rm-top .rm-lista small,.rm-top .rm-com span{color:#ffd2b8}
+.rm-top .rm-com{border-top-color:rgba(255,210,184,.3)}
+.rm-top .rm-com b{color:#fff;font-size:1.5rem;text-shadow:0 0 16px rgba(127,207,115,.6)}
+.rm-top .rm-com s{font-size:.6875rem;color:#ffd2b8;opacity:.75}
+.rm-top .rm-como{background:rgba(21,20,19,.35);border-left-color:#ffd27a;color:#f6ddd6}
+.rm-top .rm-como b{color:#ffd27a}
+.rm-top .rm-como strong{color:#fff}
+.rm-sempre{margin-top:12px;padding:12px 12px 12px 44px;position:relative;background:linear-gradient(135deg,rgba(255,210,122,.22),rgba(240,138,60,.08));border:1px solid rgba(255,210,122,.55)}
+.rm-sempre::before{content:"∞";position:absolute;left:10px;top:50%;transform:translateY(-50%);font:700 1.75rem/1 Geist,sans-serif;color:#ffd27a;text-shadow:0 0 14px rgba(255,210,122,.7)}
+.rm-sempre b{display:block;font:400 1.375rem/1 "Bebas Neue",sans-serif;letter-spacing:.03em;color:#ffd27a}
+.rm-sempre p{margin-top:4px;font-size:.75rem;line-height:1.4;color:#f6ddd6}
+.rm-sempre strong{color:#fff}
+.rm-rc{display:block;margin-bottom:4px;font:600 .625rem Geist,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--fag)!important}
+.rm-top .rm-rc{color:#ffd27a!important}
+.rm-bolso{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:1px;margin-top:28px;background:var(--fio);border:1px solid var(--fio)}
+.rm-bolso>*{background:var(--carvao2);padding:18px 20px}
+.rm-bt{display:flex;flex-direction:column;justify-content:center;font:600 .75rem Geist,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--fag);max-width:14ch}
+.rm-bolso div small{display:block;font-size:.8125rem;color:var(--apoio)}
+.rm-bolso div p{margin-top:8px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rm-bolso s{font:400 1.25rem/1 "Bebas Neue",sans-serif;color:var(--cinza);text-decoration-color:var(--brasa2);text-decoration-thickness:2px}
+.rm-bolso i{font-style:normal;color:var(--fag)}
+.rm-bolso b{font:400 2rem/1 "Bebas Neue",sans-serif;color:#7fcf73}
+.rm-pe{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:22px;font-size:.875rem;color:var(--apoio)}
+.rm-pe a{color:var(--creme);font-weight:600;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.rm-js .rm-d{opacity:0;transform:translateY(40px);transition:opacity .7s var(--saida),transform .9s var(--saida)}.rm-js.rm-vivo .rm-d{opacity:1;transform:none}.rm-js .rm-d:nth-child(2){transition-delay:.1s}.rm-js .rm-d:nth-child(3){transition-delay:.2s}.rm-js .rm-d:nth-child(4){transition-delay:.3s}.rm-js .rm-d:nth-child(5){transition-delay:.45s}}
+@media(max-width:980px){.rm-esc{grid-template-columns:1fr;gap:14px}.rm-com{flex-direction:row;gap:12px}.rm-com span{flex-direction:column;align-items:flex-start}.rm-d,.rm-d:nth-child(n),.rm-d.rm-top{min-height:0;display:grid;grid-template-columns:1fr auto;grid-template-areas:"n l" "h l" "c c" "w w" "s s";column-gap:16px;align-items:center;padding:16px 18px}.rm-n{grid-area:n}.rm-d h3{grid-area:h;margin-top:2px}.rm-lista{grid-area:l;margin:0;padding:0;text-align:right}.rm-lista .num,.rm-top .rm-lista .num{font-size:2.75rem}.rm-com{grid-area:c}.rm-como{grid-area:w;margin-top:10px}.rm-sempre{grid-area:s}.rm-d+.rm-d::before{content:"⌄";left:50%;top:-15px;transform:translateX(-50%);width:auto;line-height:1}.rm-d.rm-top{margin-top:26px;padding-top:30px}.rm-x{top:-20px;right:auto;left:18px;font-size:1.75rem}.rm-bolso{grid-template-columns:1fr}.rm-bt{max-width:none}}
+@media(min-width:600px) and (max-width:980px){.rm-d,.rm-d:nth-child(n),.rm-d.rm-top{grid-template-columns:1fr 1.3fr auto;grid-template-areas:"n w l" "h w l" "c w l" "s s s";column-gap:20px}.rm-como{margin:0}.rm-com{border-top:0;padding-top:4px;margin-top:6px}.rm-bolso{grid-template-columns:repeat(3,minmax(0,1fr))}.rm-bt{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<header class="palco">
+  <div class="topo">
+    <svg viewBox="41.8 -726.0 2327.0 880.0" role="img" aria-label="Forja"><path fill="#F3F0EA" d="M123.8 0.0L123.8 -542.8Q123.8 -622.0 166.7 -666.0Q209.7 -710.0 300.4 -710.0L415.1 -710.0L415.1 -597.8L333.4 -597.8Q302.4 -597.8 288.4 -582.3Q274.4 -566.8 274.4 -536.1L274.4 0.0ZM45.8 -423.8L45.8 -536.0L407.4 -536.0L407.4 -423.8ZM695.8 12.0Q613.8 12.0 552.5 -22.6Q491.2 -57.2 457.3 -120.3Q423.4 -183.4 423.4 -268.0Q423.4 -353.0 457.3 -415.6Q491.2 -478.2 552.5 -513.1Q613.8 -548.0 695.8 -548.0Q777.8 -548.0 838.9 -513.1Q900.0 -478.2 933.9 -415.6Q967.8 -353.0 967.8 -268.0Q967.8 -183.4 933.9 -120.3Q900.0 -57.2 838.9 -22.6Q777.8 12.0 695.8 12.0ZM695.8 -103.4Q752.0 -103.4 782.6 -146.6Q813.2 -189.8 813.2 -268.0Q813.2 -345.6 782.6 -389.1Q752.0 -432.6 695.8 -432.6Q639.6 -432.6 608.8 -389.1Q578.0 -345.6 578.0 -268.0Q578.0 -189.8 608.8 -146.6Q639.6 -103.4 695.8 -103.4ZM1010.2 0.0L1010.2 -536.0L1152.6 -536.0L1157.8 -380.4L1146.2 -382.8Q1159.2 -464.0 1192.4 -500.0Q1225.6 -536.0 1284.0 -536.0L1332.4 -536.0L1332.4 -411.6L1283.2 -411.6Q1241.4 -411.6 1214.3 -400.7Q1187.2 -389.8 1173.7 -365.8Q1160.2 -341.8 1160.2 -301.4L1160.2 0.0ZM1306.2 150.0L1306.2 38.0L1366.2 38.0Q1395.2 38.0 1410.2 26.0Q1425.2 14.0 1425.2 -22.0L1425.2 -536.0L1575.2 -536.0L1575.2 -18.0Q1575.2 72.0 1534.7 111.0Q1494.2 150.0 1396.2 150.0ZM1422.2 -602.0L1422.2 -722.0L1577.2 -722.0L1577.2 -602.0ZM1806.0 12.0Q1722.2 12.0 1669.8 -26.6Q1617.4 -65.2 1617.4 -134.4Q1617.4 -204.8 1661.9 -243.5Q1706.4 -282.2 1794.0 -300.0L1966.4 -334.4Q1966.4 -386.4 1943.0 -412.8Q1919.6 -439.2 1875.2 -439.2Q1832.8 -439.2 1808.9 -419.5Q1785.0 -399.8 1777.2 -362.2L1626.4 -368.6Q1642.0 -457.4 1706.4 -502.7Q1770.8 -548.0 1875.2 -548.0Q1995.2 -548.0 2055.8 -490.8Q2116.4 -433.6 2116.4 -323.6L2116.4 -141.2Q2116.4 -118.4 2124.1 -110.6Q2131.8 -102.8 2146.8 -102.8L2161.8 -102.8L2161.8 0.0Q2154.8 2.2 2139.2 3.9Q2123.6 5.6 2108.2 5.6Q2076.4 5.6 2048.8 -5.0Q2021.2 -15.6 2004.6 -42.5Q1988.0 -69.4 1988.0 -118.4L2000.4 -108.0Q1991.0 -72.2 1965.2 -45.0Q1939.4 -17.8 1899.1 -2.9Q1858.8 12.0 1806.0 12.0ZM1841.6 -90.8Q1879.0 -90.8 1906.9 -105.6Q1934.8 -120.4 1950.6 -148.1Q1966.4 -175.8 1966.4 -214.4L1966.4 -240.4L1844.8 -214.4Q1808.2 -206.8 1790.1 -190.5Q1772.0 -174.2 1772.0 -148.4Q1772.0 -121.0 1789.8 -105.9Q1807.6 -90.8 1841.6 -90.8Z"/><path fill="#E2584C" d="M2174.8 -190.0h190.0v190.0h-190.0Z"/></svg>
+    <a href="#area">Ver a área do associado</a>
+  </div>
+  <div class="abre">
+    <p class="tag sobe">Seja um associado Forja</p>
+    <h1 class="sobe sobe2">Cada cliente que você fecha: <em>de <span class="nw">R$ 250</span> a <span class="nw">R$ 1.000</span> na sua conta.</em></h1>
+    <div class="faixa-ind sobe sobe2"><span><b>R$ 250</b>por empresa da lista que você fecha</span><span><b>R$ 500</b>por cliente que você mesmo traz</span><i aria-hidden="true">›</i><div class="fm"><div class="fm-top"><strong class="fm-x">2×</strong><div><em>Nível Mestre</em><b>O dobro em cada contrato</b></div></div><ul class="fm-l"><li><small>Por empresa da lista</small><s>R$ 250</s><i aria-hidden="true">→</i><b>R$ 500</b></li><li><small>Por cliente que você traz</small><s>R$ 500</s><i aria-hidden="true">→</i><b>R$ 1.000</b></li></ul><p class="fm-p">Desbloqueou, é seu para sempre.</p></div></div>
+    <p class="lead sobe sobe3">Você não precisa de experiência, de produto nem de contatos: todo mês a Forja te entrega uma lista de empresas para abordar, com o script pronto. Você abre a conversa, o nosso time fecha com você e opera a conta. Quando a empresa vira cliente, você recebe.</p>
+    <a class="botao sobe sobe3" href="#entrar">Quero ser associado <span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <p class="nota">1 indicação que vira cliente por semana = até R$ 2.000 no mês. Simulação, não promessa.</p>
+    <div class="placar">
+      <div><b class="num g">R$ 500 a 1.000</b><small>por cliente que você mesmo traz</small></div>
+      <div><b class="num">R$ 250 a 500</b><small>por empresa da lista que você fecha</small></div>
+      <div><b class="num">20 a 150</b><small>empresas por mês entregues pela Forja</small></div>
+    </div>
+    <div class="prova um">
+      <p class="pv-tit">Você não começa sozinho</p>
+      <div class="pv-nums"><div><b class="num" data-conta="5000" data-fmt="mais">+ de 5 mil</b><span>associados ativos na Forja</span></div></div>
+      <p class="pv-fonte">Dados de dezembro de 2026.</p>
+    </div>
+  </div>
+</header>
+
+<section class="rumo" id="rumo">
+<div class="in">
+  <p class="tag">O caminho até o Mestre</p>
+  <h2>5 níveis até ganhar o dobro. <em>E ficar com ele para sempre.</em></h2>
+  <p class="lead">Cada contrato que você fecha te leva um degrau acima: a lista cresce, a comissão aumenta e o nível <strong style="color:var(--creme)">nunca desce</strong>. Subiu, é seu.</p>
+  <ol class="rm-esc">
+    <li class="rm-d"><span class="rm-n">Nível 1</span><h3>Fagulha</h3>
+      <div class="rm-lista"><small class="rm-rc">Você recebe uma lista com</small><b class="num">20</b><small>empresas por mês para abordar</small></div>
+      <div class="rm-com"><span><b>R$ 250</b>por contrato da lista</span><span><b>R$ 500</b>por cliente seu</span></div>
+      <p class="rm-como"><b>Como chegar</b>Liberado <strong>no dia da inscrição</strong></p></li>
+    <li class="rm-d"><span class="rm-n">Nível 2</span><h3>Brasa</h3>
+      <div class="rm-lista"><small class="rm-rc">Você recebe uma lista com</small><b class="num">40</b><small>empresas por mês para abordar</small></div>
+      <div class="rm-com"><span><b>R$ 250</b>por contrato da lista</span><span><b>R$ 500</b>por cliente seu</span></div>
+      <p class="rm-como"><b>Como chegar</b>Feche <strong>o 1º contrato</strong>, da lista ou seu</p></li>
+    <li class="rm-d"><span class="rm-n">Nível 3</span><h3>Chama</h3>
+      <div class="rm-lista"><small class="rm-rc">Você recebe uma lista com</small><b class="num">80</b><small>empresas por mês para abordar</small></div>
+      <div class="rm-com"><span><b>R$ 250</b>por contrato da lista</span><span><b>R$ 500</b>por cliente seu</span></div>
+      <p class="rm-como"><b>Como chegar</b>Mais <strong>4 da lista</strong> ou <strong>2 seus</strong></p></li>
+    <li class="rm-d"><span class="rm-n">Nível 4</span><h3>Forja</h3>
+      <div class="rm-lista"><small class="rm-rc">Você recebe uma lista com</small><b class="num">100</b><small>empresas por mês para abordar</small></div>
+      <div class="rm-com"><span><b>R$ 250</b>por contrato da lista</span><span><b>R$ 500</b>por cliente seu</span></div>
+      <p class="rm-como"><b>Como chegar</b>Mais <strong>8 da lista</strong> ou <strong>4 seus</strong></p></li>
+    <li class="rm-d rm-top"><span class="rm-x" aria-label="o dobro">2×</span><span class="rm-n">Nível 5 · o topo</span><h3>Mestre <em>da Forja</em></h3>
+      <div class="rm-lista"><small class="rm-rc">Você recebe uma lista com</small><b class="num">150</b><small>empresas por mês para abordar</small></div>
+      <div class="rm-com"><span><b>R$ 500</b><s>antes R$ 250</s>por contrato da lista</span><span><b>R$ 1.000</b><s>antes R$ 500</s>por cliente seu</span></div>
+      <p class="rm-como"><b>Como chegar</b>Já no nível Forja, feche <strong>mais 2 contratos</strong>, da lista ou seus</p>
+      <div class="rm-sempre"><b>Ativo para sempre</b><p>Virou Mestre, fica Mestre. A lista de 150 empresas e o dobro por contrato <strong>são seus para sempre</strong>, mesmo num mês mais fraco.</p></div></li>
+  </ol>
+  <div class="rm-bolso">
+    <p class="rm-bt">O que o Mestre muda no seu bolso</p>
+    <div><small>10 contratos da lista no mês</small><p><s>R$ 2.500</s><i>→</i><b>R$ 5.000</b></p></div>
+    <div><small>4 clientes seus no mês</small><p><s>R$ 2.000</s><i>→</i><b>R$ 4.000</b></p></div>
+    <div><small>Empresas na sua lista todo mês</small><p><s>20</s><i>→</i><b>150</b></p></div>
+  </div>
+  <p class="rm-pe"><span>Sobe na hora, no dia em que a Forja reconhece o contrato. Exemplos são simulação, não promessa.</span><a href="#recompensas">Ver as regras completas dos níveis</a></p>
+</div>
+</section>
+
+<section class="claro">
+<div class="in">
+  <p class="tag">Para quem é</p>
+  <h2>Não conhece ninguém? <em>A gente te dá a lista.</em></h2>
+  <p class="lead">O associado Forja começa com empresas que já pediram diagnóstico para a Forja e esfriaram. Elas já conhecem a marca; falta alguém retomar a conversa. Se você já tem contatos, melhor ainda: lead seu paga mais.</p>
+  <div class="perfis">
+    <div><b>Quem está começando do zero</b><p>A lista, o script e o treinamento vêm prontos. Você começa hoje.</p></div>
+    <div><b>Quem quer uma renda a mais</b><p>Sem chefe e sem horário. Você trabalha do celular, no seu tempo.</p></div>
+    <div><b>Quem já sabe vender</b><p>Você conversa, o time da Forja entra no fechamento.</p></div>
+    <div><b>Contador, representante ou consultor</b><p>Sua carteira de clientes vira comissão.</p></div>
+  </div>
+  <p class="fecho">Você não precisa entender de marketplace. Precisa querer conversar.</p>
+</div>
+</section>
+
+<section>
+<div class="in">
+  <p class="tag">Duas formas de ganhar</p>
+  <h2>Feche com a lista da Forja. <em>Ou com a sua, e ganhe mais.</em></h2>
+  <div class="par">
+    <div class="porta">
+      <div class="quad" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></div>
+      <small>Lead da Forja</small>
+      <h3>Reativação</h3>
+      <p>Todo mês você recebe uma lista de empresas que já pediram diagnóstico. Começa com 20 e cresce até 150 conforme você fecha. Você retoma a conversa em nome da Forja, com o script pronto.</p>
+      <b class="num">R$ 250</b><span class="per">fixos por contrato fechado da lista, do nível 1 ao nível 4</span>
+      <p class="igual">Mesmo valor para empresas classe A, B ou C.</p>
+      <div class="mbox"><div><span class="mb-tag">No nível Mestre</span><b class="num">R$ 500</b><small>por contrato fechado da lista, em qualquer classe</small></div><span class="mb-x">2x</span></div>
+    </div>
+    <div class="porta fogo">
+      <div class="quad" aria-hidden="true"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i></div>
+      <small>Lead seu</small>
+      <h3>Captação própria</h3>
+      <p>Você traz a empresa do seu jeito: indicação, visita, redes sociais. Ela entra pelo seu link e fica no seu nome desde o primeiro clique. Paga mais e destrava as listas mais rápido.</p>
+      <b class="num">R$ 500</b><span class="per">fixos por cliente que você mesmo traz, do nível 1 ao nível 4</span>
+      <p class="igual">Mesmo valor para empresas classe A, B ou C.</p>
+      <div class="mbox ouro"><div><span class="mb-tag">No nível Mestre</span><b class="num">R$ 1.000</b><small>por cliente que você mesmo traz, em qualquer classe</small></div><span class="mb-x">2x</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="claro" id="calculadora">
+<div class="in">
+  <p class="tag">Calculadora</p>
+  <h2>Quanto você quer ganhar? <em>Faça a conta.</em></h2>
+  <p class="lead">Ajuste quantos contratos você fecha por mês. O resultado e a sua próxima recompensa mudam na hora.</p>
+  <div class="calc">
+    <div class="entra">
+      <div id="linhas"></div>
+      <div class="ritmos" role="group" aria-label="Ritmos prontos"><button type="button" data-r="0" aria-pressed="false">Começando</button><button type="button" data-r="1" aria-pressed="true">Ritmo bom</button><button type="button" data-r="2" aria-pressed="false">Ritmo forte</button><button type="button" data-r="3" aria-pressed="false" class="r-mestre">Ritmo Mestre</button></div>
+      <p class="aviso">O valor é o mesmo para empresas classe A, B ou C.</p>
+    </div>
+    <div class="sai" aria-live="polite">
+      <small>Você recebe por mês</small>
+      <b class="num" id="mes">R$ 0</b>
+      <small id="det"></small>
+      <div class="ano"><small>Em 12 meses nesse ritmo</small><b id="ano">R$ 0</b></div>
+      <div class="vmestre"><div class="vm-top"><span class="vm-tag">No nível Mestre</span><span class="vm-mais" id="vmx">+R$ 0 por mês</span></div><b class="num" id="vm">R$ 0</b><small id="vmd">com os mesmos contratos</small><div class="vm-ano"><small>Em 12 meses no Mestre</small><b id="vma">R$ 0</b></div></div>
+      <div class="cnv" id="nt"></div>
+      <p class="aviso">Simulação. Você recebe pelos contratos que de fato fecham; a Forja não promete renda.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="recompensas">
+<div class="in">
+  <p class="tag">Recompensas</p>
+  <h2>Bateu a meta, a sua lista cresce. <em>E a sua comissão também.</em></h2>
+  <p class="lead">Você recebe 20 empresas novas todo mês, e cada meta batida libera empresas de bônus na hora, sem esperar o mês virar. Mais empresas para abordar, mais contratos fechados, mais comissão no seu bolso. E no nível máximo, a comissão da lista <strong style="color:var(--creme)">dobra de R$ 250 para R$ 500</strong>.</p>
+  <div class="cresce"><div><span>Lista</span><b class="num">20 → 150</b><small>empresas por mês para abordar</small></div><div><span>Comissão da lista</span><b class="num">R$ 250 → 500</b><small>por contrato fechado da lista</small></div></div>
+  <div class="garante">
+    <div class="g-num">
+      <span class="g-tag">Todo associado recebe</span>
+      <b class="num">20</b>
+      <strong>empresas novas por mês</strong>
+      <small>Garantidas desde o primeiro mês, sem precisar bater meta.</small>
+    </div>
+    <ul class="g-pts">
+      <li><b>Novas todo mês</b>Nunca repete as empresas do mês anterior.</li>
+      <li><b>Empresas que já pediram diagnóstico</b>Já conhecem a Forja. Você só retoma a conversa.</li>
+      <li><b>Com o script pronto</b>Cada empresa vem com a abordagem certa para a classe dela.</li>
+      <li><b>Cresce com você</b>Bateu a meta do nível, as empresas de bônus chegam na hora.</li>
+    </ul>
+    <div class="g-lista" aria-hidden="true">
+      <div class="gl-top"><span>Sua lista do mês</span><b>20 empresas</b></div>
+      <div class="gl-it"><span class="k kA">A</span><p>Casa Lume Têxtil<small>Pediu diagnóstico · nova</small></p></div>
+      <div class="gl-it"><span class="k kB">B</span><p>Ferro &amp; Fio Decor<small>Pediu diagnóstico · nova</small></p></div>
+      <div class="gl-it"><span class="k kC">C</span><p>Grão Fino Cafés<small>Pediu diagnóstico · nova</small></p></div>
+      <div class="gl-it gl-fade"><span class="k kA">A</span><p>Bravo Pet<small>Pediu diagnóstico · nova</small></p></div>
+      <div class="gl-mais">+ 16 empresas</div>
+      <small class="gl-ex">Exemplo ilustrativo</small>
+    </div>
+  </div>
+  <div class="escada">
+    <div class="deg"><small>Nível 1 · ao entrar</small><h3>Fagulha</h3><span class="rc">Você recebe todo mês</span><b class="num">20</b><span class="un">empresas na sua lista</span><p class="soma"><span>20 novas</span>sem repetir</p>
+      <div class="meta"><p class="lib">Liberado no dia da inscrição.</p><p class="sobe">Para subir para o nível 2, “Brasa”:</p><div class="ou um"><span><b>1º contrato</b>fechou o primeiro, já sobe. Sem prazo: pode ser no 1º mês ou quando for, da lista ou seu.</span></div></div></div>
+    <div class="deg"><small>Nível 2</small><h3>Brasa</h3><span class="rc">Você recebe todo mês</span><b class="num">40</b><span class="un">empresas na sua lista</span><p class="soma"><span>20 novas</span>+<span class="bn">20 de bônus</span></p>
+      <div class="meta"><p class="lib">Liberado no seu primeiro contrato.</p><p class="sobe">Para subir para o nível 3, “Chama”, feche mais:</p><div class="ou"><span><b>4</b>contratos da lista</span><em>ou</em><span><b>2</b>seus contratos</span></div></div></div>
+    <div class="deg"><small>Nível 3</small><h3>Chama</h3><span class="rc">Você recebe todo mês</span><b class="num">80</b><span class="un">empresas na sua lista</span><p class="soma"><span>20 novas</span>+<span class="bn">60 de bônus</span></p>
+      <div class="meta"><p class="lib">Liberado com 4 da lista ou 2 seus no nível 2.</p><p class="sobe">Para subir para o nível 4, “Forja”, feche mais:</p><div class="ou"><span><b>8</b>contratos da lista</span><em>ou</em><span><b>4</b>seus contratos</span></div></div></div>
+    <div class="deg top"><small>Nível 4</small><h3>Forja</h3><span class="rc">Você recebe todo mês</span><b class="num">100</b><span class="un">empresas na sua lista</span><p class="soma"><span>20 novas</span>+<span class="bn">80 de bônus</span></p>
+      <div class="meta"><p class="lib">Liberado com 8 da lista ou 4 seus no nível 3.</p><p class="sobe">Para virar “Mestre da Forja”, o nível máximo, feche:</p><div class="ou um"><span><b>Mais 2</b>contratos, da lista ou seus. Sem prazo: fechou o 2º no nível Forja, já vira Mestre.</span></div></div></div>
+  </div>
+  <div class="mestre">
+    <div class="m-topo">
+      <div class="m-esq">
+        <ol class="m-trilha" aria-label="Níveis do programa"><li>Fagulha</li><li>Brasa</li><li>Chama</li><li>Forja</li><li class="eu">Mestre</li></ol>
+        <span class="m-selo2"><i aria-hidden="true"></i>Nível máximo do programa</span>
+        <h3 class="m-nome">Mestre <em>da Forja</em></h3>
+        <p class="m-frase">O topo da Forja. Quem chega aqui recebe a maior lista, ganha o dobro em cada contrato, da lista e seu, e <strong>nunca mais perde esse nível</strong>.</p>
+      </div>
+      <div class="m-dir">
+        <div class="m-st"><b class="num">150</b><p><strong>empresas por mês</strong>20 novas + 130 de bônus na sua lista</p></div>
+        <div class="m-st"><b class="num">R$ 500</b><p><strong>por contrato da lista, o dobro</strong>Antes R$ 250, em qualquer classe</p></div>
+        <div class="m-st m-mil"><b class="num">R$ 1.000</b><p><strong>por cliente que você mesmo traz, o dobro</strong>Antes R$ 500, em qualquer classe</p></div>
+        <div class="m-st m-inf"><b class="num">Para sempre</b><p><strong>não regride</strong>Desbloqueou, é seu, mesmo num mês mais fraco</p></div>
+      </div>
+    </div>
+    <div class="m-corpo">
+      <div class="m-bloco">
+        <span class="m-tit">1. Como virar Mestre</span>
+        <p class="m-quando"><b>Só 2 contratos separam o nível Forja do Mestre.</b> Sem prazo e sem meta por mês: chegou ao nível Forja, os próximos 2 contratos que você fechar, da lista ou seus, te fazem Mestre.</p>
+        <ol class="m-passos">
+          <li><span class="m-mes">Passo 1</span><b>Chegue ao nível Forja</b><small>o nível 4, com a lista de 100 empresas</small></li>
+          <li><span class="m-mes">Passo 2</span><b>Feche mais 2 contratos</b><small>da lista ou seus, quando for</small></li>
+          <li class="m-ok"><span class="m-mes">Na hora</span><b>Você é Mestre</b><small>150 empresas por mês e o dobro por contrato</small></li>
+        </ol>
+        <p class="m-nota">Exemplo: você chega ao nível Forja no dia 5, fecha um contrato da lista no dia 12 e um cliente seu no dia 20. No dia 20 você já é Mestre, e o mês seguinte começa com 150 empresas.</p>
+      </div>
+      <div class="m-bloco">
+        <span class="m-tit">2. Quanto você passa a ganhar por contrato</span>
+        <table class="m-tab">
+          <thead><tr><th scope="col">Por contrato fechado</th><th scope="col">Antes</th><th scope="col">Mestre</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Empresa da lista</th><td>R$ 250</td><td>R$ 500</td></tr>
+            <tr><th scope="row">Cliente que você mesmo traz</th><td>R$ 500</td><td>R$ 1.000</td></tr>
+            <tr class="m-ex"><th scope="row">Exemplo: 10 da lista no mês</th><td>R$ 2.500</td><td>R$ 5.000</td></tr>
+            <tr class="m-ex"><th scope="row">Exemplo: 4 que você mesmo traz no mês</th><td>R$ 2.000</td><td>R$ 4.000</td></tr>
+          </tbody>
+        </table>
+        <p class="m-nota">Mesmo valor para empresas classe A, B ou C.</p>
+      </div>
+    </div>
+    <div class="m-selo"><span class="m-ic" aria-hidden="true"></span><p><b>Desbloqueou, não perde mais.</b> Depois que você vira Mestre, a lista de 150 e o dobro por contrato (R$ 500 na lista e R$ 1.000 por cliente que você mesmo traz) valem para sempre, mesmo que algum mês seja mais fraco.</p></div>
+  </div>
+  <div class="nahora">
+    <div class="nh-cab">
+      <span class="nh-selo">Destravou, chegou</span>
+      <h3>Bateu a meta, o bônus chega <em>na hora.</em></h3>
+      <p>Aqui não tem espera. Fechou o contrato que faltava para a meta, a Forja confere e você sobe de nível <strong style="color:var(--creme)">no mesmo dia</strong>. As empresas de bônus já entram na sua lista para você começar a chamar, seja dia 3, dia 15 ou dia 30.</p>
+      <p>E o que você conquistou fica com você: <strong style="color:var(--creme)">o seu nível nunca desce</strong>. Se o mês acabar e você não fechar mais nada, o mês seguinte já começa no nível novo, com a lista maior.</p>
+    </div>
+    <ol class="nh-linha" aria-label="Exemplo de um mês">
+      <li><span class="nh-dia">Dia 1</span><b>Você entra</b><small>Nível 1, Fagulha</small><em class="nh-ganho">20 empresas novas</em></li>
+      <li><span class="nh-dia">Dia 9</span><b>1º contrato reconhecido</b><small>Sobe para o nível 2, Brasa</small><em class="nh-ganho">+20 empresas de bônus na hora</em></li>
+      <li><span class="nh-dia">Dia 23</span><b>Mais 4 contratos da lista</b><small>Sobe para o nível 3, Chama</small><em class="nh-ganho">+60 empresas de bônus na hora</em></li>
+      <li class="nh-fim"><span class="nh-dia">Mês seguinte</span><b>Começa no nível Chama</b><small>Mesmo se não fechar nada no fim do mês</small><em class="nh-ganho">80 empresas no mês</em><small class="nh-conta">20 novas + 60 de bônus do nível Chama, todo mês</small></li>
+    </ol>
+    <p class="nh-tot">Nesse exemplo, só no primeiro mês: <b>100 empresas</b> para abordar (20 + 20 + 60).</p>
+    <div class="nh-regras">
+      <div><i></i><p><b>Liberado no reconhecimento</b>O nível sobe quando a Forja reconhece o contrato fechado.</p></div>
+      <div><i></i><p><b>Bônus na hora</b>As empresas do novo nível chegam no mesmo momento.</p></div>
+      <div><i></i><p><b>Nunca desce</b>Subiu de nível, é seu. Você só sobe, nunca volta.</p></div>
+    </div>
+    <p class="nh-ex">Exemplo ilustrativo de datas.</p>
+  </div>
+</div>
+</section>
+
+<section class="claro">
+<div class="in">
+  <p class="tag">Entregáveis</p>
+  <h2>Tudo o que você precisa para vender. <em>Hoje mesmo.</em></h2>
+  <p class="lead">No dia em que você entra, recebe o mesmo material que o time de vendas da Forja usa.</p>
+  <div class="recebe">
+    <div><i></i><p><b>Lista de empresas todo mês</b>De 20 a 150, conforme as suas metas.</p></div>
+    <div><i></i><p><b>Scripts de abordagem</b>Primeira mensagem, retomada, follow-up e respostas para cada objeção.</p></div>
+    <div><i></i><p><b>Guia completo do SDR</b>O serviço da Forja, as classes A, B e C e como passar o lead para o time.</p></div>
+    <div><i></i><p><b>Treinamento em aulas curtas</b>Do primeiro contato ao fechamento, para assistir no celular.</p></div>
+    <div><i></i><p><b>Link próprio e materiais</b>Seu link de diagnóstico, posts e apresentação com a marca Forja.</p></div>
+    <div><i></i><p><b>Time no fechamento</b>A Forja faz o diagnóstico e a proposta com você.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="area">
+<div class="in">
+  <p class="tag c">Área do associado</p>
+  <h2 class="c">Tudo num lugar só. <em>Do treinamento à comissão.</em></h2>
+  <p class="lead c" style="margin-inline:auto">Suas aulas, sua lista do mês, os contratos que você fechou, quanto tem a receber e quanto falta para a próxima recompensa. Toque nas abas.</p>
+  <div class="tela">
+    <div class="barra"><i></i><i></i><i></i><span>associados.assessoriaforja.com.br</span></div>
+    <div class="app">
+      <nav class="menu" role="tablist" aria-label="Área do associado" id="abas"></nav>
+      <div class="vista" id="vista" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+  <p class="nota c">Exemplo ilustrativo: nomes e números fictícios.</p>
+  <ol class="passos">
+    <li><span class="num">1</span><h3>Inscrição</h3><p>Você deixa seu contato e a gente conversa.</p></li>
+    <li><span class="num">2</span><h3>Acesso</h3><p>Você entra na área do associado e assiste às primeiras aulas.</p></li>
+    <li><span class="num">3</span><h3>Primeira lista</h3><p>20 empresas e os scripts prontos para abordar no mesmo dia.</p></li>
+    <li><span class="num">4</span><h3>Comissão</h3><p>Cliente assinou e pagou a primeira mensalidade: a comissão é sua.</p></li>
+  </ol>
+</div>
+</section>
+
+<section class="claro">
+<div class="in">
+  <p class="tag">O nosso combinado</p>
+  <h2>Programa sério, <em>para gente séria.</em></h2>
+  <p class="lead">A Forja promete o processo, nunca faturamento nem prazo. Quem leva o nome da Forja leva esse jeito junto.</p>
+  <div class="dois">
+    <div><h3>É para você se</h3><ul><li>Você quer começar do zero com método e material pronto</li><li>Você topa conversar com empresas um pouco todo dia, no seu tempo</li><li>Você quer uma renda que cresce com o seu resultado</li></ul></div>
+    <div class="nao"><h3>Não é para você se</h3><ul><li>Você procura dinheiro fácil ou ganho garantido</li><li>Você pensa em lista comprada ou mensagem em massa</li><li>Você quer ganhar recrutando gente: aqui só conta cliente que contrata</li></ul></div>
+  </div>
+</div>
+</section>
+
+<section class="claro" style="border-top:1px solid rgba(21,20,19,.12)">
+<div class="in">
+  <p class="tag c">Perguntas</p>
+  <h2 class="c">O que perguntam <em>antes de entrar.</em></h2>
+  <div class="faq">
+    <details><summary>Não conheço nenhuma empresa. Consigo ganhar?</summary><p>Sim. Você começa pela lista que a Forja entrega todo mês, com empresas que já pediram diagnóstico. O script diz o que falar, e o time da Forja entra no fechamento.</p></details>
+    <details><summary>Preciso entender de marketplace?</summary><p>Não. Quem opera é o time da Forja. O treinamento te ensina o necessário para conversar com a empresa e passar para o time.</p></details>
+    <details><summary>Como funciona a lista de empresas?</summary><p>Todo mês você recebe 20 empresas novas, diferentes das do mês anterior. Fechou o seu primeiro contrato, da lista ou seu e em qualquer mês, você sobe para o nível 2 e recebe mais 20 empresas na hora. No nível 2, com mais 4 contratos da lista ou 2 seus, sobe para o nível 3 e recebe mais 60. No nível 3, com mais 8 da lista ou 4 seus, sobe para o nível 4. O nível sobe quando a Forja reconhece o contrato, e nunca desce: o mês seguinte já começa no seu nível novo.</p></details>
+    <details><summary>Como viro Mestre da Forja?</summary><p>Chegue ao nível Forja e feche mais 2 contratos, da lista ou seus, sem prazo. No 2º contrato você já vira Mestre. A partir daí você recebe 150 empresas por mês, cada contrato da lista paga R$ 500 em vez de R$ 250, cada cliente que você mesmo traz paga R$ 1.000, e você não perde mais esse nível.</p></details>
+    <details><summary>Quando eu recebo?</summary><p>Depois que o cliente assina o contrato e paga a primeira mensalidade. Você acompanha cada comissão na área do associado.</p></details>
+    <details><summary>Tenho meta obrigatória ou horário?</summary><p>Não. As metas só servem para destravar listas maiores. Você trabalha no seu ritmo e ganha pelo que fecha.</p></details>
+  </div>
+</div>
+</section>
+
+<section class="palco" id="entrar">
+  <div class="final">
+    <div>
+      <p class="tag">Inscrição</p>
+      <h2>Sua primeira lista <em>pode chegar ainda esta semana.</em></h2>
+      <p class="lead">Deixa seu contato. A gente te chama para uma conversa rápida, explica tudo e libera seu acesso à área do associado. Nada é cobrado antes dessa conversa.</p>
+    </div>
+    <form id="f" novalidate>
+      <label for="nome">Seu nome<input id="nome" name="nome" autocomplete="name" required></label>
+      <label for="zap">WhatsApp com DDD<input id="zap" name="zap" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></label>
+      <label for="cidade">Cidade<input id="cidade" name="cidade" autocomplete="address-level2"></label>
+      <label for="perfil">Hoje você é<select id="perfil" name="perfil"><option>Estou começando do zero</option><option>Já trabalho com vendas</option><option>Contador ou escritório contábil</option><option>Representante comercial</option><option>Agência ou consultor</option><option>Empresário</option><option>Outro</option></select></label>
+      <button class="botao" type="submit">Quero ser associado <span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer><div class="in2"><span>forja · Gestão de marketplace · Programa de Associados</span><span>Mercado Livre, Shopee e TikTok Shop</span></div></footer>
+
+<script>
+{
+// Para receber as inscrições no WhatsApp, coloque aqui o número oficial (só dígitos, com 55 e DDD).
+const WHATS='';
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const $=id=>document.getElementById(id);
+const METAS=[{n:'Brasa',l:40,r:1,o:1},{n:'Chama',l:80,r:4,o:2},{n:'Forja',l:100,r:8,o:4}],MESTRE=10;
+
+/* calculadora */
+const L=[
+ {id:'oa',t:'Clientes que você mesmo traz',s:'R$ 500 cada · <em>R$ 1.000 no Mestre</em>',v:500,m:1000,o:1},
+ {id:'ra',t:'Empresas da lista que você fecha',s:'R$ 250 cada · <em>R$ 500 no Mestre</em>',v:250,m:500,o:0}];
+const R=[[1,2],[3,4],[8,20],[10,25]];
+$('linhas').innerHTML=L.map((l,i)=>`<div class="linha"><div><b>${l.t}</b><small>${l.s}</small></div><div class="stp"><button type="button" data-i="${i}" data-d="-1" aria-label="Menos: ${l.t}">−</button><input id="${l.id}" type="number" inputmode="numeric" min="0" max="99" value="${R[1][i]}" aria-label="${l.t}"><button type="button" data-i="${i}" data-d="1" aria-label="Mais: ${l.t}">+</button></div></div>`).join('');
+const val=i=>Math.min(99,Math.max(0,Math.floor(+$(L[i].id).value||0)));
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let shown=0,raf=0;
+const conta=to=>{cancelAnimationFrame(raf);if(still.matches){shown=to;$('mes').textContent=brl(to);return}const de=shown,t0=performance.now();const passo=t=>{const k=Math.min(1,(t-t0)/450),e=1-(1-k)**3;shown=de+(to-de)*e;$('mes').textContent=brl(shown);if(k<1)raf=requestAnimationFrame(passo)};raf=requestAnimationFrame(passo)};
+const upd=()=>{let tot=0,tm=0,n=0,r=0,o=0;L.forEach((l,i)=>{const q=val(i);tot+=q*l.v;tm+=q*l.m;n+=q;l.o?o+=q:r+=q});
+ conta(tot);$('ano').textContent=brl(tot*12);
+ $('vm').textContent=brl(tm);$('vma').textContent=brl(tm*12);$('vmx').textContent='+'+brl(tm-tot)+' por mês';$('vmd').textContent=n?`com os mesmos ${n} ${n===1?'contrato':'contratos'}${tm>2*tot?', mais que o dobro':', o dobro'}`:'com os mesmos contratos';
+ $('det').textContent=n?`${n} ${n===1?'contrato fechado':'contratos fechados'} no mês`:'Ajuste os números ao lado';
+ let k=-1;METAS.forEach((m,j)=>{if(r>=m.r||o>=m.o)k=j});
+ const NV=[{n:'Fagulha',l:20},...METAS.map(m=>({n:m.n,l:m.l})),{n:'Mestre',l:150}],cur=k+1,nx=METAS[k+1];
+ const trilha=NV.map((v,j)=>`<div class="${j<cur?'tok':j===cur?'tat':j===4&&n>=MESTRE?'rota':''}"><i>${j<cur?'✓':j+1}</i><b>${v.n}</b><small>${v.l}</small></div>`).join('');
+ const prox=nx?`<div class="cnv-prox"><span class="cnv-lab">Próximo: nível ${k+3}, ${nx.n}</span><p>Lista de <b>${nx.l} empresas</b> por mês. Falta fechar:</p><div class="cnv-ou"><span><b class="num">+${nx.r-r}</b>da lista</span><em>ou</em><span><b class="num">+${nx.o-o}</b>${nx.o-o===1?'cliente seu':'clientes seus'}</span></div></div>`:`<div class="cnv-prox"><span class="cnv-lab">Você chegou ao nível 4</span><p>Daqui, o próximo passo é o <b>Mestre da Forja</b>.</p></div>`;
+ const pm=Math.min(n,MESTRE);
+ const mestre=`<div class="cnv-mestre${n>=MESTRE?' on':''}"><div class="cnv-mt"><span class="vm-tag">Rota do Mestre</span><b>${pm} de ${MESTRE}</b></div><div class="pg"><i style="--w:${pm/MESTRE*100}%"></i></div><p>${n>=MESTRE?'Você bateu os 10 no mês. <strong>Repita no mês seguinte e vire Mestre da Forja</strong>: 150 empresas por mês, R$ 500 por contrato da lista e R$ 1.000 por cliente que você mesmo traz, para sempre.':`Feche mais <strong>${MESTRE-n} ${MESTRE-n===1?'contrato':'contratos'}</strong> no mês, e repita no mês seguinte, para virar Mestre: 150 empresas, R$ 500 na lista e R$ 1.000 por cliente seu, para sempre.`}</p></div>`;
+ $('nt').innerHTML=`<span class="cnv-lab">Com esse ritmo, você chega ao</span><div class="cnv-atual"><div><b>Nível ${cur+1} · ${NV[cur].n}</b><small>${cur?'O bônus entra na hora e o mês seguinte começa nesse nível.':'Seu nível de entrada.'}</small></div><span class="num">${NV[cur].l}<small>empresas/mês</small></span></div><div class="cnv-trilha">${trilha}</div>${prox}${mestre}`};
+const solta=()=>document.querySelectorAll('.ritmos button').forEach(b=>b.setAttribute('aria-pressed','false'));
+$('linhas').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;$(L[i].id).value=Math.min(99,Math.max(0,val(i)+(+b.dataset.d)));solta();upd()});
+$('linhas').addEventListener('input',()=>{solta();upd()});
+document.querySelectorAll('.ritmos button').forEach(b=>b.addEventListener('click',()=>{R[+b.dataset.r].forEach((q,i)=>$(L[i].id).value=q);solta();b.setAttribute('aria-pressed','true');upd()}));
+upd();
+
+
+/* contadores da prova */
+{const els=document.querySelectorAll('[data-conta]');const fmt=(el,v)=>el.dataset.fmt==='mil'?'R$ '+Math.floor(v/1000).toLocaleString('pt-BR')+' mil+':el.dataset.fmt==='mais'?'+ de '+Math.floor(v/1000)+' mil':Math.round(v).toLocaleString('pt-BR');
+ const anima=el=>{const fim=+el.dataset.conta;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=fmt(el,fim);return}const t0=performance.now();const p=t=>{const k=Math.min(1,(t-t0)/1600),e=1-(1-k)**3;el.textContent=fmt(el,fim*e);if(k<1)requestAnimationFrame(p)};requestAnimationFrame(p)};
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){anima(e.target);io.unobserve(e.target)}}),{threshold:.5});els.forEach(el=>io.observe(el))}}
+
+/* área do associado (exemplo) */
+const COM={A:{o:500,r:250},B:{o:500,r:250},C:{o:500,r:250}};
+const FEC=[
+ {n:'Vértice Ferramentas',k:'A',o:1,lib:1},{n:'Norte Cosméticos',k:'A',o:0,lib:1},{n:'Pedra Lisa Utilidades',k:'B',o:0,lib:1},
+ {n:'Moinho Bom Grão',k:'B',o:1,lib:0},{n:'Doce Serra Alimentos',k:'B',o:0,lib:1},{n:'Sabor do Vale',k:'C',o:0,lib:0},
+ {n:'Ótica Clara',k:'C',o:0,lib:0},{n:'Trama Couros',k:'B',o:0,lib:0}];
+const vc=f=>f.o?COM[f.k].o:COM[f.k].r;
+const tot=FEC.reduce((s,f)=>s+vc(f),0),lib=FEC.filter(f=>f.lib).reduce((s,f)=>s+vc(f),0);
+const nr=FEC.filter(f=>!f.o).length,no=FEC.filter(f=>f.o).length,NX=METAS[2];
+const AULAS=[['Como a Forja trabalha','8 min',1],['As classes A, B e C','6 min',1],['A primeira mensagem','9 min',1],['Respondendo objeções','12 min',.6],['Passando o lead para o time','7 min',0],['Captação própria: onde achar empresas','11 min',0]];
+const LISTA=[['Casa Lume Têxtil','A','Diagnóstico marcado','l'],['Ferro & Fio Decor','B','Respondeu ontem','l'],['Bravo Pet','A','Novo','',],['Grão Fino Cafés','C','Novo',''],['Ateliê Raiz','C','Sem resposta · retomar sexta',''],['Ótica Clara','C','Fechado','v']];
+const JOR=[['Fagulha','20 empresas'],['Brasa','40 empresas'],['Chama','80 empresas'],['Forja','100 empresas'],['Mestre','150 e o dobro']];
+const HIST=[['Set',500],['Out',1000],['Nov',1750],['Dez',tot]];
+const TAREFAS=[['Diagnóstico com Casa Lume Têxtil','Hoje, 14h · classe A · R$ 250 se fechar','q'],['Responder Ferro & Fio Decor','Respondeu ontem · script B pronto','m'],['Chamar 5 empresas novas da lista','39 ainda sem contato','f']];
+const MATS=[['✎','Scripts por classe','A, B e C · copiar e colar'],['▤','Guia do SDR','PDF · 24 páginas'],['?','Respostas para objeções','As 12 mais comuns'],['▶','Posts e apresentação','Para usar nas redes']];
+const LISTA2=[['Casa Lume Têxtil','A','Têxtil · Blumenau, SC','Diagnóstico hoje 14h','q'],['Ferro & Fio Decor','B','Decoração · Belo Horizonte, MG','Respondeu ontem','l'],['Bravo Pet','A','Pet · Curitiba, PR','Nova','n'],['Grão Fino Cafés','C','Alimentos · Franca, SP','Nova','n'],['Ateliê Raiz','C','Moda · Recife, PE','Retomar sexta',''],['Ótica Clara','C','Ótica · Goiânia, GO','Fechado','v']];
+const prog=(lab,a,b)=>`<div class="pg">${lab}<b>${a} de ${b}</b><i style="--w:${Math.min(100,a/b*100)}%"></i></div>`;
+const V={
+ 'Início':()=>`<div class="ola2"><span class="av">C</span><div><b>Oi, Camila</b><small>Associada desde setembro · 4º mês no programa</small></div><span class="nv"><i></i>Nível 3 · Chama</span></div>
+  <div class="notif"><i></i><p><b>Você subiu para o nível Chama!</b> +60 empresas acabaram de chegar na sua lista.<small>Agora · contrato da Doce Serra Alimentos reconhecido</small></p></div>
+  <div class="jorn">${JOR.map((j,i)=>`<div class="${i<2?'jok':i===2?'jat':''}"><span>${i<2?'✓':i+1}</span><b>${j[0]}</b><small>${j[1]}</small></div>`).join('')}</div>
+  <div class="cards4">
+   <div class="card fogo"><small>Comissão de dezembro</small><b class="num">${brl(tot)}</b><em class="up">+${brl(tot-HIST[2][1])} vs novembro</em><div class="bars">${HIST.map(h=>`<i style="--h:${h[1]/HIST[3][1]*100}%" title="${h[0]}"></i>`).join('')}</div></div>
+   <div class="card"><small>Já liberado</small><b class="num g">${brl(lib)}</b><em>${brl(tot-lib)} aguardando 1ª mensalidade</em></div>
+   <div class="card"><small>Contratos no mês</small><b class="num">${FEC.length}</b><em>${nr} da lista · ${no} seus</em></div>
+   <div class="card"><small>Sua lista</small><b class="num">80</b><em>41 abordadas · 39 para chamar</em></div>
+  </div>
+  <div class="duo">
+   <div class="bloco rumo"><div class="anel" style="--p:${Math.round(nr/NX.r*100)}"><b class="num">${nr}/${NX.r}</b><small>da lista</small></div><div><p class="sub">Rumo ao nível 4, Forja</p><div class="prog">${prog('Contratos da lista',nr,NX.r)}${prog('Seus contratos',no,NX.o)}</div><p class="falta">Faltam <strong>${NX.r-nr} da lista</strong> ou <strong>${NX.o-no} seus</strong>. Fechou, sobe na hora: <strong>+20 empresas</strong>.</p></div></div>
+   <div class="bloco"><p class="sub">Para fazer hoje</p><div class="tarefas">${TAREFAS.map(t=>`<div class="tf ${t[2]}"><i></i><div><b>${t[0]}</b><small>${t[1]}</small></div></div>`).join('')}</div></div>
+  </div>
+  <div class="rota"><div><span class="vm-tag">Rota do Mestre</span><p><b>Nível 3 de 5.</b> Chegue ao nível Forja e feche mais 2 contratos: você vira Mestre e ganha 150 empresas, R$ 500 por contrato da lista e R$ 1.000 por cliente que você mesmo traz, para sempre.</p></div><div class="pg"><i style="--w:60%"></i></div></div>`,
+ 'Treinamento':()=>{const f=AULAS.filter(a=>a[2]===1).length,pc=Math.round(AULAS.reduce((t,a)=>t+a[2],0)/AULAS.length*100);return `<div class="ola2"><div><b>Treinamento</b><small>Formação SDR Forja · ${f} de ${AULAS.length} aulas concluídas</small></div><span class="nv"><i></i>${pc}% concluído</span></div>
+  <div class="pg"><i style="--w:${pc}%"></i></div>
+  <div class="aula-dest"><div class="play"><span></span></div><div><span class="vm-tag">Continue de onde parou</span><b>Aula 4 · Respondendo objeções</b><small>12 min · faltam 5 min</small><div class="pg"><i style="--w:60%"></i></div></div></div>
+  <div class="aulas">${AULAS.map((a,i)=>`<div class="aul ${a[2]===1?'feita':a[2]?'and':''}"><span class="th">${a[2]===1?'✓':i+1}</span><div><b>${a[0]}</b><small>${a[1]}${a[2]===1?' · concluída':a[2]?' · em andamento':''}</small></div><em>${a[2]===1?'Rever':a[2]?'Continuar':'Assistir'}</em></div>`).join('')}</div>
+  <p class="sub">Materiais para usar hoje</p>
+  <div class="mats">${MATS.map(m=>`<div class="mat"><span class="mi">${m[0]}</span><div><b>${m[1]}</b><small>${m[2]}</small></div></div>`).join('')}</div>
+  <div class="cert"><span class="mi">★</span><p><b>Certificado SDR Forja</b>Libera ao concluir as 6 aulas. Faltam ${AULAS.length-f}.</p></div>`},
+ 'Minha lista':()=>`<div class="ola2"><div><b>Lista de dezembro</b><small>Nível Chama · 20 novas + 60 de bônus</small></div><span class="nv"><i></i>80 empresas</span></div>
+  <div class="funil">${[['80','na lista'],['41','abordadas'],['12','respondendo'],['3','diagnóstico marcado'],['6','fechadas']].map((f,i)=>`<div style="--i:${i}"><b class="num">${f[0]}</b><small>${f[1]}</small></div>`).join('')}</div>
+  <div class="chips"><span class="on">Todas</span><span>Classe A</span><span>Classe B</span><span>Classe C</span><span>Para retomar</span></div>
+  <div class="emps">${LISTA2.map((l,i)=>`<div class="emp${i===0?' sel':''}"><span class="k k${l[1]}">${l[1]}</span><div><b>${l[0]}</b><small>${l[2]}</small></div><span class="st ${l[4]}">${l[3]}</span><span class="val">${brl(COM[l[1]].r)}</span></div>`).join('')}</div>
+  <div class="script"><div class="sc-top"><span class="vm-tag">Script classe A · Casa Lume Têxtil</span><em>Copiar</em></div><p>“Oi, Marina! Aqui é a Camila, da Forja. Vi que vocês pediram um diagnóstico do Mercado Livre e da Shopee. Separei 3 pontos sobre o catálogo de vocês. Posso te mostrar em 15 minutos amanhã?”</p></div>`,
+ 'Comissões':()=>`<div class="ola2"><div><b>Comissões</b><small>Dezembro · ${FEC.length} contratos fechados</small></div><span class="nv"><i></i>${brl(tot)} no mês</span></div>
+  <div class="cards4 c3"><div class="card fogo"><small>Total do mês</small><b class="num">${brl(tot)}</b><em class="up">+${brl(tot-HIST[2][1])} vs novembro</em></div><div class="card"><small>Liberado</small><b class="num g">${brl(lib)}</b><em>cliente já pagou a 1ª mensalidade</em></div><div class="card"><small>Aguardando</small><b class="num">${brl(tot-lib)}</b><em>libera no 1º pagamento do cliente</em></div></div>
+  <div class="bloco"><p class="sub">Sua evolução</p><div class="graf">${HIST.map((h,i)=>`<div><em>${brl(h[1])}</em><i style="--h:${h[1]/HIST[3][1]*100}%" class="${i===3?'at':''}"></i><small>${h[0]}</small></div>`).join('')}</div></div>
+  <div class="tab-c"><div class="tc-h"><span>Empresa</span><span>Origem</span><span>Status</span><span>Valor</span></div>${FEC.map(f=>`<div class="tc-r"><span><i class="k k${f.k}">${f.k}</i>${f.n}</span><span>${f.o?'Lead seu':'Lista da Forja'}</span><span><em class="st ${f.lib?'v':'l'}">${f.lib?'Liberado':'Aguardando'}</em></span><span class="val">${brl(vc(f))}</span></div>`).join('')}</div>`,
+ 'Recompensas':()=>`<div class="ola2"><div><b>Suas recompensas</b><small>Você nunca desce de nível. Só sobe.</small></div><span class="nv"><i></i>Nível 3 · Chama</span></div>
+  <div class="degs">${[{n:'Fagulha',l:20,s:'ok',t:'Conquistado em set'},{n:'Brasa',l:40,s:'ok',t:'Conquistado em out'},{n:'Chama',l:80,s:'at',t:'Seu nível'},{n:'Forja',l:100,s:'px',t:'Faltam 2 da lista'},{n:'Mestre',l:150,s:'',t:'O dobro por contrato'}].map((d,i)=>`<div class="dg ${d.s}"><small>Nível ${i+1}</small><b>${d.n}</b><span class="num">${d.l}</span><small>empresas/mês</small><em>${d.s==='ok'?'✓ ':''}${d.t}</em></div>`).join('')}</div>
+  <div class="duo"><div class="bloco rumo"><div class="anel" style="--p:${Math.round(nr/NX.r*100)}"><b class="num">${nr}/${NX.r}</b><small>da lista</small></div><div><p class="sub">Próximo: nível 4, Forja</p><div class="prog">${prog('Contratos da lista',nr,NX.r)}${prog('Seus contratos',no,NX.o)}</div><p class="falta">Bateu, chega na hora: <strong>+20 empresas</strong>, lista de 100 por mês.</p></div></div>
+  <div class="bloco"><p class="sub">Suas conquistas</p><div class="conq">${[['Set','Entrou no programa','20 empresas'],['Out','Subiu para Brasa','+20 de bônus na hora'],['Dez','Subiu para Chama','+60 de bônus na hora']].map(c=>`<div><span>${c[0]}</span><p><b>${c[1]}</b>${c[2]}</p></div>`).join('')}</div></div></div>
+  <div class="rota"><div><span class="vm-tag">Rota do Mestre</span><p><b>Nível 3 de 5.</b> Chegue ao nível Forja e feche mais 2 contratos para virar Mestre: 150 empresas, R$ 500 por contrato da lista e R$ 1.000 por cliente que você mesmo traz, para sempre.</p></div><div class="pg"><i style="--w:60%"></i></div></div>`};
+const abas=$('abas');
+const BD={'Minha lista':'80','Comissões':brl(tot),'Treinamento':'3/6'};
+abas.innerHTML=`<div class="m-logo"><span>forja</span><i></i><small>associados</small></div>`+Object.keys(V).map((k,i)=>`<button type="button" role="tab" data-k="${k}" aria-selected="${i===0}"><span>${k}</span>${BD[k]?`<em>${BD[k]}</em>`:''}</button>`).join('')+`<div class="m-user"><span class="av">C</span><div><b>Camila R.</b><small>Nível Chama</small></div></div>`;
+const mostra=k=>{$('vista').innerHTML=V[k]();abas.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k))};
+abas.addEventListener('click',e=>{const b=e.target.closest('button');if(b)mostra(b.dataset.k)});
+mostra('Início');
+
+/* inscrição */
+$('f').addEventListener('submit',e=>{e.preventDefault();
+ const nome=$('nome'),zap=$('zap');let ok=true;
+ [nome,zap].forEach(x=>{const bad=x===zap?x.value.replace(/\D/g,'').length<10:!x.value.trim();x.setAttribute('aria-invalid',bad);if(bad&&ok){x.focus();ok=false}});
+ const msg=$('ok');
+ if(!ok){msg.textContent='Preencha seu nome e um WhatsApp com DDD.';msg.classList.add('on');return}
+ if(WHATS){const t=`Oi, Forja! Quero ser associado.\nNome: ${nome.value.trim()}\nWhatsApp: ${zap.value.trim()}\nCidade: ${$('cidade').value.trim()}\nPerfil: ${$('perfil').value}`;
+  msg.innerHTML='';const a=document.createElement('a');a.href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';a.textContent='Toque aqui para enviar sua inscrição pelo WhatsApp.';a.style.color='#fff';msg.append(a);msg.classList.add('on');try{window.open(a.href,'_blank')}catch(_){} }
+ else{msg.textContent='Inscrição de teste: o envio ainda não está conectado.';msg.classList.add('on')}});
+}
+</script>
+<script>(()=>{const r=document.getElementById('rumo');if(!r||!('IntersectionObserver' in window))return;r.classList.add('rm-js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){r.classList.add('rm-vivo');io.disconnect()}}),{threshold:.15});io.observe(r)})();</script>
+</body>
+</html>
