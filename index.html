@@ -1027,6 +1027,7 @@ footer .in2{max-width:1180px;margin-inline:auto;display:flex;justify-content:spa
       <label for="cidade">Cidade<input id="cidade" name="cidade" autocomplete="address-level2"></label>
       <label for="perfil">Hoje você é<select id="perfil" name="perfil"><option>Estou começando do zero</option><option>Já trabalho com vendas</option><option>Contador ou escritório contábil</option><option>Representante comercial</option><option>Agência ou consultor</option><option>Empresário</option><option>Outro</option></select></label>
       <button class="botao" type="submit">Quero ser associado <span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+      <label aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Site<input id="site" name="site" tabindex="-1" autocomplete="off"></label>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>
@@ -1036,8 +1037,8 @@ footer .in2{max-width:1180px;margin-inline:auto;display:flex;justify-content:spa
 
 <script>
 {
-// Para receber as inscrições no WhatsApp, coloque aqui o número oficial (só dígitos, com 55 e DDD).
-const WHATS='';
+// Endereço do Apps Script que grava a inscrição na planilha e avisa no WhatsApp (ver parceiros/inscricao).
+const ENVIO='https://script.google.com/macros/s/AKfycbz7g0xOV4D--VvnsVkvX15mhrkD-egSVI0LHG2c8iziuTjtKexx9a3cJlZVh3sQJtYEpA/exec';
 const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
 const $=id=>document.getElementById(id);
 const METAS=[{n:'Brasa',l:40,r:1,o:1},{n:'Chama',l:80,r:4,o:2},{n:'Forja',l:100,r:8,o:4}],MESTRE=10;
@@ -1141,9 +1142,15 @@ $('f').addEventListener('submit',e=>{e.preventDefault();
  [nome,zap].forEach(x=>{const bad=x===zap?x.value.replace(/\D/g,'').length<10:!x.value.trim();x.setAttribute('aria-invalid',bad);if(bad&&ok){x.focus();ok=false}});
  const msg=$('ok');
  if(!ok){msg.textContent='Preencha seu nome e um WhatsApp com DDD.';msg.classList.add('on');return}
- if(WHATS){const t=`Oi, Forja! Quero ser associado.\nNome: ${nome.value.trim()}\nWhatsApp: ${zap.value.trim()}\nCidade: ${$('cidade').value.trim()}\nPerfil: ${$('perfil').value}`;
-  msg.innerHTML='';const a=document.createElement('a');a.href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';a.textContent='Toque aqui para enviar sua inscrição pelo WhatsApp.';a.style.color='#fff';msg.append(a);msg.classList.add('on');try{window.open(a.href,'_blank')}catch(_){} }
- else{msg.textContent='Inscrição de teste: o envio ainda não está conectado.';msg.classList.add('on')}});
+ if(!ENVIO){msg.textContent='Inscrição de teste: o envio ainda não está conectado.';msg.classList.add('on');return}
+ const bt=e.target.querySelector('button[type=submit]');if(bt.disabled)return;bt.disabled=true;
+ const q=new URLSearchParams(location.search),d={nome:nome.value.trim(),zap:zap.value.trim(),cidade:$('cidade').value.trim(),perfil:$('perfil').value,site:$('site').value,pagina:location.origin+location.pathname};
+ ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(k=>d[k]=q.get(k)||'');
+ msg.textContent='Enviando…';msg.classList.add('on');
+ fetch(ENVIO,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+  .then(()=>{msg.textContent='Recebemos sua inscrição! Em breve a gente te chama no WhatsApp que você deixou.';e.target.querySelectorAll('input,select').forEach(x=>x.disabled=true);bt.textContent='Inscrição enviada';try{window.fbq&&fbq('track','Lead')}catch(_){}})
+  .catch(()=>{msg.textContent='Não conseguimos enviar agora. Confira sua internet e tente de novo.';bt.disabled=false});
+});
 }
 </script>
 <script>(()=>{const r=document.getElementById('rumo');if(!r||!('IntersectionObserver' in window))return;r.classList.add('rm-js');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){r.classList.add('rm-vivo');io.disconnect()}}),{threshold:.15});io.observe(r)})();</script>
